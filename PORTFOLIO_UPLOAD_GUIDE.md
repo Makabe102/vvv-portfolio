@@ -35,7 +35,7 @@
 ---
 
 ## Project 3 — COFFEE TIME Specialty Cafe Logo & Brand Identity (Vector SVG)
-- **Cover Image to Upload:** `d:\JOB\portfolio\03_coffee_time_brand.png` *(Editorial specialty coffee studio presentation with roastery seal, cup sleeve, 250g bean bag, wordmark & palette)*
+- **Cover Image to Upload:** `d:\JOB\portfolio\03_coffee_time_brand.jpg` *(Real tabletop brand photograph: takeaway cup with espresso sleeve, 250g Ethiopia Washed bag & letterpress business card)*
 - **Live Working Deliverables:**
   - `d:\JOB\portfolio\03-minimalist-brand-identity\brand-sheet.html` *(interactive 5-mode inspector + cup sleeve & 250g bean bag preview + click-to-copy HEX)*
   - `coffeetime-monogram-espresso.svg`, `coffeetime-seal-badge.svg`, `coffeetime-wordmark-cream.svg`, `coffeetime-cup-icon-terracotta.svg`

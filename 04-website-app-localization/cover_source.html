@@ -1,147 +1,279 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uk">
 <head>
   <meta charset="UTF-8" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       width: 1600px; height: 900px; overflow: hidden;
-      font-family: "Inter", -apple-system, sans-serif;
-      background: linear-gradient(145deg, #0D111A 0%, #151C2B 100%);
-      display: flex; align-items: center; justify-content: center; padding: 40px;
-    }
-    .scene {
-      position: relative; width: 1500px; height: 800px;
-      display: grid; grid-template-columns: 1.06fr 0.94fr; gap: 28px; align-items: center;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #1E1E1E;
+      display: grid; grid-template-columns: 840px 760px;
     }
 
-    /* Left: Real VS Code Dark Editor Showing en.json -> uk.json & subtitles_uk.srt */
+    /* LEFT: Authentic Full-Height Visual Studio Code Window */
     .vscode {
-      height: 750px; border-radius: 16px; overflow: hidden;
-      background: #0B0F19; border: 1px solid rgba(148,163,184,0.22);
-      box-shadow: 0 36px 85px rgba(0,0,0,0.6);
+      display: flex; flex-direction: column; height: 900px;
+      background: #1E1E1E; color: #CCCCCC;
+      border-right: 2px solid #000000;
+    }
+    .vs-title {
+      height: 34px; background: #323233; color: #CCCCCC; font-size: 12px;
+      display: flex; align-items: center; justify-content: space-between; padding: 0 14px;
+    }
+    .vs-menu { display: flex; gap: 14px; font-size: 12px; color: #CCCCCC; }
+    .vs-mid { font-size: 12px; color: #9D9D9D; }
+
+    .vs-body { flex: 1; display: grid; grid-template-columns: 44px 190px 1fr; overflow: hidden; }
+    .vs-activity {
+      background: #333333; display: flex; flex-direction: column; align-items: center;
+      padding-top: 12px; gap: 20px; color: #858585; font-size: 15px;
+    }
+    .vs-act-on { color: #FFFFFF; border-left: 2px solid #FFFFFF; width: 100%; text-align: center; padding: 4px 0; }
+
+    .vs-sidebar { background: #252526; border-right: 1px solid #1E1E1E; padding: 10px 0; font-size: 12.5px; }
+    .vs-side-h { padding: 4px 14px 8px; font-size: 11px; letter-spacing: 0.06em; color: #BBBBBB; font-weight: 600; }
+    .vs-folder { padding: 4px 12px; font-weight: 600; color: #CCCCCC; font-size: 12px; }
+    .vs-file { padding: 4px 24px; color: #CCCCCC; font-size: 12.5px; display: flex; align-items: center; gap: 7px; }
+    .vs-file.active { background: #37373D; color: #FFFFFF; }
+    .vs-dot { font-family: Consolas, monospace; font-size: 10px; font-weight: 700; }
+    .vs-dot.json { color: #CBCB41; }
+    .vs-dot.srt { color: #519ABA; }
+
+    .vs-editor { display: flex; flex-direction: column; background: #1E1E1E; overflow: hidden; }
+    .vs-tabs { height: 35px; background: #252526; display: flex; font-size: 12.5px; border-bottom: 1px solid #1E1E1E; }
+    .vs-tab { padding: 8px 16px; color: #969696; border-right: 1px solid #252526; display: flex; align-items: center; gap: 7px; }
+    .vs-tab.active { background: #1E1E1E; color: #FFFFFF; border-top: 1px solid #007ACC; }
+    .vs-crumb { height: 22px; background: #1E1E1E; padding: 3px 14px; font-size: 11.5px; color: #969696; border-bottom: 1px solid #2A2A2A; }
+
+    .vs-code {
+      flex: 1; padding: 12px 0; font-family: Consolas, "Cascadia Code", "Courier New", monospace;
+      font-size: 13px; line-height: 1.65; overflow: hidden;
+    }
+    .cline { display: flex; padding-right: 14px; }
+    .cline.hi { background: #282828; }
+    .ln { width: 44px; text-align: right; padding-right: 16px; color: #858585; user-select: none; flex-shrink: 0; }
+    .k { color: #9CDCFE; }
+    .s { color: #CE9178; }
+    .p { color: #D4D4D4; }
+    .var { color: #4EC9B0; background: rgba(78,201,176,0.14); padding: 0 3px; border-radius: 3px; }
+    .cmt { color: #6A9955; }
+
+    /* Bottom Terminal / SRT Split inside VS Code */
+    .vs-panel {
+      height: 196px; border-top: 1px solid #3C3C3C; background: #1E1E1E;
       display: flex; flex-direction: column;
     }
-    .vsc-top {
-      height: 40px; background: #111726; border-bottom: 1px solid rgba(148,163,184,0.14);
-      display: flex; align-items: center; padding: 0 16px; gap: 16px;
+    .vs-p-tabs {
+      height: 30px; display: flex; align-items: center; gap: 20px; padding: 0 16px;
+      font-size: 11px; color: #969696; border-bottom: 1px solid #2D2D2D;
     }
-    .dots { display: flex; gap: 7px; }
-    .dots span { width: 11px; height: 11px; border-radius: 50%; }
-    .vsc-tabs { display: flex; gap: 6px; font-family: "JetBrains Mono", monospace; font-size: 11.5px; }
-    .vsc-tab { padding: 5px 12px; border-radius: 6px; color: #64748B; }
-    .vsc-tab.active { background: #1E293B; color: #E2E8F0; }
+    .vs-p-tabs .on { color: #FFFFFF; border-bottom: 1px solid #FFFFFF; padding: 7px 0; }
+    .vs-srt {
+      padding: 10px 16px; font-family: Consolas, monospace; font-size: 12.5px; line-height: 1.55; color: #D4D4D4;
+    }
+    .srt-ts { color: #569CD6; }
 
-    .code-body {
-      padding: 24px 26px; font-family: "JetBrains Mono", monospace; font-size: 13.5px; line-height: 1.75;
-      color: #CBD5E1; flex: 1; display: flex; flex-direction: column; justify-content: space-between;
+    .vs-status {
+      height: 24px; background: #007ACC; color: #FFFFFF; font-size: 11.5px;
+      display: flex; align-items: center; justify-content: space-between; padding: 0 12px;
     }
-    .k { color: #60A5FA; }
-    .s { color: #E2E8F0; }
-    .v { color: #34D399; background: rgba(16,185,129,0.16); padding: 1px 6px; border-radius: 4px; }
-    .c { color: #64748B; }
-    .srt-box {
-      background: #070A12; border: 1px solid rgba(148,163,184,0.16); border-radius: 10px;
-      padding: 16px 18px; font-size: 12.5px; line-height: 1.6;
-    }
-    .srt-tc { color: #38BDF8; }
+    .vs-st-r { display: flex; gap: 16px; }
 
-    /* Right: Real Rendered Localized Product UI Window + QA Status */
-    .right-stack { display: flex; flex-direction: column; gap: 22px; }
-    .browser {
-      background: #FFFFFF; border-radius: 16px; overflow: hidden;
-      border: 1px solid rgba(255,255,255,0.2);
-      box-shadow: 0 36px 85px rgba(0,0,0,0.55);
+    /* RIGHT: Authentic Full-Height Light-Mode Google Chrome Window */
+    .chrome {
+      display: flex; flex-direction: column; height: 900px; background: #FFFFFF; color: #1F2328;
     }
-    .b-bar {
-      height: 38px; background: #F1F5F9; border-bottom: 1px solid #E2E8F0;
-      display: flex; align-items: center; padding: 0 16px; justify-content: space-between;
-      font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: #475569;
+    .ch-tabs {
+      height: 38px; background: #DEE1E6; display: flex; align-items: flex-end; padding: 0 10px; gap: 6px;
     }
-    .lang-pill { background: #059669; color: #FFFFFF; padding: 3px 10px; border-radius: 999px; font-size: 10.5px; font-weight: 700; }
-    .b-content { padding: 32px 34px; color: #0F172A; }
-    .ui-nav { display: flex; justify-content: space-between; align-items: center; padding-bottom: 16px; margin-bottom: 22px; border-bottom: 1px solid #E2E8F0; font-size: 13.5px; font-weight: 600; }
-    .ui-nav-l { display: flex; gap: 18px; color: #64748B; }
-    .b-content h2 { font-family: "Plus Jakarta Sans", sans-serif; font-size: 26px; line-height: 1.2; margin-bottom: 10px; letter-spacing: -0.02em; }
-    .b-content p.sub { font-size: 14.5px; color: #475569; margin-bottom: 22px; line-height: 1.55; }
-    .plan-box { background: #F8FAFC; border: 1px solid #E2E8F0; border-radius: 12px; padding: 16px 18px; margin-bottom: 16px; }
-    .plan-box strong { display: block; font-size: 15px; margin-bottom: 4px; }
-    .plan-box span { font-size: 13px; color: #64748B; }
-    .pay-btn { width: 100%; background: #059669; color: #FFFFFF; text-align: center; padding: 14px; border-radius: 10px; font-weight: 700; font-size: 15px; margin-bottom: 12px; }
-    .err-note { background: #FEF2F2; border: 1px solid #FECACA; color: #991B1B; padding: 11px 14px; border-radius: 9px; font-size: 12.5px; }
+    .ch-tab {
+      height: 31px; background: #FFFFFF; border-radius: 8px 8px 0 0;
+      padding: 0 16px; display: flex; align-items: center; gap: 10px;
+      font-size: 12px; color: #202124; font-weight: 500; min-width: 240px;
+    }
+    .ch-tab-bg {
+      height: 28px; padding: 0 14px; display: flex; align-items: center;
+      font-size: 12px; color: #5F6368;
+    }
+    .ch-bar {
+      height: 40px; background: #FFFFFF; border-bottom: 1px solid #DADCE0;
+      display: flex; align-items: center; padding: 0 14px; gap: 12px;
+    }
+    .ch-nav { color: #5F6368; font-size: 14px; display: flex; gap: 12px; }
+    .ch-url {
+      flex: 1; height: 28px; background: #F1F3F4; border-radius: 999px;
+      display: flex; align-items: center; padding: 0 14px; font-size: 12.5px; color: #202124;
+    }
+    .ch-url span { color: #5F6368; }
 
-    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-    .m-card { background: #0E1526; border: 1px solid rgba(148,163,184,0.2); border-radius: 14px; padding: 18px; color: #FFFFFF; }
-    .m-card span { display: block; font-size: 12px; color: #94A3B8; margin-bottom: 4px; }
-    .m-card strong { font-family: "JetBrains Mono", monospace; font-size: 18px; color: #34D399; }
+    /* Real Clean SaaS Web App Page Inside Chrome */
+    .webapp {
+      flex: 1; background: #F8FAFC; padding: 0; display: flex; flex-direction: column;
+    }
+    .wa-nav {
+      height: 62px; background: #FFFFFF; border-bottom: 1px solid #E2E8F0;
+      padding: 0 36px; display: flex; align-items: center; justify-content: space-between;
+    }
+    .wa-logo { font-weight: 800; font-size: 18px; color: #0F172A; letter-spacing: -0.02em; display: flex; align-items: center; gap: 8px; }
+    .wa-logo i { width: 22px; height: 22px; border-radius: 6px; background: #0F172A; display: inline-block; }
+    .wa-links { display: flex; align-items: center; gap: 22px; font-size: 14px; color: #475569; }
+    .wa-lang {
+      border: 1px solid #CBD5E1; border-radius: 6px; padding: 4px 10px;
+      font-size: 12px; font-weight: 600; color: #0F172A; background: #F8FAFC;
+    }
+
+    .wa-main { padding: 42px 44px; max-width: 680px; }
+    .wa-eyebrow { font-size: 12px; font-weight: 700; color: #059669; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px; }
+    .wa-main h1 { font-size: 30px; font-weight: 800; color: #0F172A; line-height: 1.22; letter-spacing: -0.02em; margin-bottom: 14px; }
+    .wa-sub { font-size: 15px; color: #475569; line-height: 1.55; margin-bottom: 28px; }
+
+    .wa-card {
+      background: #FFFFFF; border: 1px solid #E2E8F0; border-radius: 12px;
+      padding: 26px; box-shadow: 0 2px 10px rgba(15,23,42,0.04);
+    }
+    .wa-row { display: flex; justify-content: space-between; align-items: baseline; padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid #F1F5F9; }
+    .wa-plan strong { display: block; font-size: 16px; color: #0F172A; margin-bottom: 4px; }
+    .wa-plan span { font-size: 13.5px; color: #64748B; }
+    .wa-price { font-size: 24px; font-weight: 800; color: #0F172A; }
+    .wa-price small { font-size: 13px; font-weight: 500; color: #64748B; }
+
+    .wa-list { list-style: none; margin-bottom: 22px; display: flex; flex-direction: column; gap: 9px; font-size: 13.5px; color: #334155; }
+    .wa-list li::before { content: "✓"; color: #059669; font-weight: 700; margin-right: 10px; }
+
+    .wa-btn {
+      width: 100%; height: 46px; border-radius: 8px; background: #059669; color: #FFFFFF;
+      font-size: 15px; font-weight: 600; display: flex; align-items: center; justify-content: center;
+      margin-bottom: 14px;
+    }
+    .wa-trust { text-align: center; font-size: 12.5px; color: #64748B; margin-bottom: 18px; }
+    .wa-err {
+      background: #FEF2F2; border: 1px solid #FECACA; color: #B91C1C;
+      border-radius: 8px; padding: 11px 14px; font-size: 13px; line-height: 1.45;
+    }
   </style>
 </head>
 <body>
-  <div class="scene">
-    <div class="vscode">
-      <div class="vsc-top">
-        <div class="dots"><span style="background:#FF5F56"></span><span style="background:#FFBD2E"></span><span style="background:#27C93F"></span></div>
-        <div class="vsc-tabs">
-          <span class="vsc-tab active">uk.json</span>
-          <span class="vsc-tab">en.json</span>
-          <span class="vsc-tab">subtitles_uk.srt</span>
-        </div>
+  <!-- Authentic VS Code Editor -->
+  <div class="vscode">
+    <div class="vs-title">
+      <div class="vs-menu"><span>File</span><span>Edit</span><span>Selection</span><span>View</span><span>Go</span></div>
+      <div class="vs-mid">uk.json — cleardesk-i18n — Visual Studio Code</div>
+      <div style="font-size:11px;color:#9D9D9D;">UTF-8</div>
+    </div>
+    <div class="vs-body">
+      <div class="vs-activity">
+        <div class="vs-act-on">❐</div>
+        <div>⌕</div>
+        <div>⎇</div>
       </div>
-      <div class="code-body">
-<pre>{
-  <span class="k">"nav"</span>: {
-    <span class="k">"product"</span>: <span class="s">"Продукт"</span>,
-    <span class="k">"pricing"</span>: <span class="s">"Тарифи"</span>,
-    <span class="k">"login"</span>: <span class="s">"Увійти"</span>
-  },
-  <span class="k">"hero"</span>: {
-    <span class="k">"headline"</span>: <span class="s">"Досить збирати погодження клієнтів у п'яти різних месенджерах."</span>,
-    <span class="k">"trust_note"</span>: <span class="s">"Картка не потрібна. Скасування у два кліки."</span>
-  },
-  <span class="k">"checkout"</span>: {
-    <span class="k">"plan_label"</span>: <span class="s">"Обраний тариф: <span class="v">{{planName}}</span>"</span>,
-    <span class="k">"seats_notice"</span>: <span class="s">"Включає до <span class="v">{{count}}</span> активних учасників команди."</span>,
-    <span class="k">"pay_cta"</span>: <span class="s">"Оплатити безпечно — <span class="v">{{amount}}</span>"</span>
-  },
-  <span class="k">"email_welcome"</span>: {
-    <span class="k">"subject"</span>: <span class="s">"Вітаємо у ClearDesk, <span class="v">{firstName}</span>"</span>
-  }
-}</pre>
-        <div class="srt-box">
-          <div class="c">// subtitles_uk.srt · 19.1 chars/sec (Optimal reading speed)</div>
-          <div class="srt-tc">00:00:00,500 --&gt; 00:00:03,800</div>
-          <div>Найчастіше проєкти затримуються через правки, загублені в пошті.</div>
+      <div class="vs-sidebar">
+        <div class="vs-side-h">EXPLORER</div>
+        <div class="vs-folder">▾ CLEARDESK-I18N</div>
+        <div class="vs-folder" style="padding-left:20px;font-weight:400;">▾ locales</div>
+        <div class="vs-file" style="padding-left:34px;"><span class="vs-dot json">{}</span>en.json</div>
+        <div class="vs-file active" style="padding-left:34px;"><span class="vs-dot json">{}</span>uk.json</div>
+        <div class="vs-folder" style="padding-left:20px;font-weight:400;">▾ subtitles</div>
+        <div class="vs-file" style="padding-left:34px;"><span class="vs-dot srt">≡</span>intro_en.srt</div>
+        <div class="vs-file" style="padding-left:34px;"><span class="vs-dot srt">≡</span>intro_uk.srt</div>
+      </div>
+      <div class="vs-editor">
+        <div class="vs-tabs">
+          <div class="vs-tab active"><span class="vs-dot json">{}</span>uk.json</div>
+          <div class="vs-tab"><span class="vs-dot json">{}</span>en.json</div>
+          <div class="vs-tab"><span class="vs-dot srt">≡</span>intro_uk.srt</div>
+        </div>
+        <div class="vs-crumb">locales &rsaquo; uk.json &rsaquo; checkout</div>
+        <div class="vs-code">
+          <div class="cline"><span class="ln">1</span><span class="p">{</span></div>
+          <div class="cline"><span class="ln">2</span><span class="p">&nbsp;&nbsp;</span><span class="k">"nav"</span><span class="p">: {</span></div>
+          <div class="cline"><span class="ln">3</span><span class="p">&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="k">"product"</span><span class="p">: </span><span class="s">"Продукт"</span><span class="p">,</span></div>
+          <div class="cline"><span class="ln">4</span><span class="p">&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="k">"pricing"</span><span class="p">: </span><span class="s">"Тарифи"</span><span class="p">,</span></div>
+          <div class="cline"><span class="ln">5</span><span class="p">&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="k">"login"</span><span class="p">: </span><span class="s">"Увійти"</span></div>
+          <div class="cline"><span class="ln">6</span><span class="p">&nbsp;&nbsp;},</span></div>
+          <div class="cline"><span class="ln">7</span><span class="p">&nbsp;&nbsp;</span><span class="k">"hero"</span><span class="p">: {</span></div>
+          <div class="cline"><span class="ln">8</span><span class="p">&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="k">"headline"</span><span class="p">: </span><span class="s">"Досить збирати погодження клієнтів</span></div>
+          <div class="cline"><span class="ln">9</span><span class="p">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="s">у п'яти різних месенджерах."</span><span class="p">,</span></div>
+          <div class="cline"><span class="ln">10</span><span class="p">&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="k">"sub"</span><span class="p">: </span><span class="s">"Усі версії файлів та правки в одному посиланні."</span><span class="p">,</span></div>
+          <div class="cline"><span class="ln">11</span><span class="p">&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="k">"trust"</span><span class="p">: </span><span class="s">"Картка не потрібна. Скасування у два кліки."</span></div>
+          <div class="cline"><span class="ln">12</span><span class="p">&nbsp;&nbsp;},</span></div>
+          <div class="cline"><span class="ln">13</span><span class="p">&nbsp;&nbsp;</span><span class="k">"checkout"</span><span class="p">: {</span></div>
+          <div class="cline hi"><span class="ln">14</span><span class="p">&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="k">"plan_label"</span><span class="p">: </span><span class="s">"Обраний тариф: <span class="var">{{planName}}</span>"</span><span class="p">,</span></div>
+          <div class="cline"><span class="ln">15</span><span class="p">&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="k">"seats"</span><span class="p">: </span><span class="s">"Включає до <span class="var">{{count}}</span> учасників команди."</span><span class="p">,</span></div>
+          <div class="cline"><span class="ln">16</span><span class="p">&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="k">"pay_cta"</span><span class="p">: </span><span class="s">"Оплатити безпечно — <span class="var">{{amount}}</span>"</span><span class="p">,</span></div>
+          <div class="cline"><span class="ln">17</span><span class="p">&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="k">"error_card"</span><span class="p">: </span><span class="s">"Не вдалося провести платіж. Перевірте</span></div>
+          <div class="cline"><span class="ln">18</span><span class="p">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="s">термін дії картки або спробуйте іншу."</span></div>
+          <div class="cline"><span class="ln">19</span><span class="p">&nbsp;&nbsp;},</span></div>
+          <div class="cline"><span class="ln">20</span><span class="p">&nbsp;&nbsp;</span><span class="k">"email_welcome"</span><span class="p">: {</span></div>
+          <div class="cline"><span class="ln">21</span><span class="p">&nbsp;&nbsp;&nbsp;&nbsp;</span><span class="k">"subject"</span><span class="p">: </span><span class="s">"Вітаємо у ClearDesk, <span class="var">{firstName}</span>"</span></div>
+          <div class="cline"><span class="ln">22</span><span class="p">&nbsp;&nbsp;}</span></div>
+          <div class="cline"><span class="ln">23</span><span class="p">}</span></div>
+        </div>
+        <div class="vs-panel">
+          <div class="vs-p-tabs">
+            <span class="on">SUBTITLES/INTRO_UK.SRT</span>
+            <span>PROBLEMS (0)</span>
+            <span>OUTPUT</span>
+          </div>
+          <div class="vs-srt">
+            <div>1</div>
+            <div class="srt-ts">00:00:00,500 --&gt; 00:00:03,800</div>
+            <div>Найчастіше проєкти затримуються через правки, загублені в пошті.</div>
+            <div style="margin-top:8px;">2</div>
+            <div class="srt-ts">00:00:04,000 --&gt; 00:00:07,600</div>
+            <div>ClearDesk збирає всі коментарі клієнта в одному посиланні.</div>
+          </div>
         </div>
       </div>
     </div>
+    <div class="vs-status">
+      <div>⎇ main &nbsp;&nbsp; ⊗ 0 &nbsp; ⚠ 0</div>
+      <div class="vs-st-r"><span>Ln 14, Col 42</span><span>Spaces: 2</span><span>UTF-8</span><span>JSON</span></div>
+    </div>
+  </div>
 
-    <div class="right-stack">
-      <div class="browser">
-        <div class="b-bar">
-          <span>app.cleardesk.io/uk/checkout</span>
-          <span class="lang-pill">UK · LOCALIZED</span>
-        </div>
-        <div class="b-content">
-          <div class="ui-nav">
-            <strong>ClearDesk</strong>
-            <div class="ui-nav-l"><span>Продукт</span><span>Тарифи</span><span>Увійти</span></div>
-          </div>
-          <h2>Досить збирати погодження клієнтів у п'яти різних месенджерах.</h2>
-          <p class="sub">Усі версії файлів, коментарі та фінальні затвердження в одному зручному посиланні.</p>
-          <div class="plan-box">
-            <strong>Обраний тариф: Pro Team</strong>
-            <span>Включає до 10 активних учасників команди.</span>
-          </div>
-          <div class="pay-btn">Оплатити безпечно — $29</div>
-          <div class="err-note">Не вдалося провести платіж. Перевірте термін дії картки або спробуйте іншу.</div>
+  <!-- Authentic Light-Mode Google Chrome Window -->
+  <div class="chrome">
+    <div class="ch-tabs">
+      <div class="ch-tab"><span>ClearDesk — Оформлення підписки</span></div>
+      <div class="ch-tab-bg">ClearDesk — English (EN)</div>
+    </div>
+    <div class="ch-bar">
+      <div class="ch-nav"><span>←</span><span>→</span><span>↻</span></div>
+      <div class="ch-url"><span>https://</span>app.cleardesk.io/uk/checkout</div>
+    </div>
+    <div class="webapp">
+      <div class="wa-nav">
+        <div class="wa-logo"><i></i>ClearDesk</div>
+        <div class="wa-links">
+          <span>Продукт</span>
+          <span>Тарифи</span>
+          <span>Увійти</span>
+          <span class="wa-lang">UA ▾</span>
         </div>
       </div>
+      <div class="wa-main">
+        <div class="wa-eyebrow">Локалізований інтерфейс · Українська версія</div>
+        <h1>Досить збирати погодження клієнтів у п'яти різних месенджерах.</h1>
+        <p class="wa-sub">Усі версії файлів, коментарі та фінальні затвердження клієнтів зібрані в одному зручному посиланні.</p>
 
-      <div class="metrics">
-        <div class="m-card"><span>JSON Keys Intact</span><strong>16 / 16</strong></div>
-        <div class="m-card"><span>Variables Protected</span><strong>100% Safe</strong></div>
-        <div class="m-card"><span>SRT Subtitle Pacing</span><strong>19.1 ch/s</strong></div>
+        <div class="wa-card">
+          <div class="wa-row">
+            <div class="wa-plan">
+              <strong>Обраний тариф: Pro Team</strong>
+              <span>Включає до 10 активних учасників команди.</span>
+            </div>
+            <div class="wa-price">$29<small> / міс</small></div>
+          </div>
+          <ul class="wa-list">
+            <li>Безлімітні посилання на погодження макетів і документів</li>
+            <li>Історія версій та автоматичне сповіщення клієнта на пошту</li>
+            <li>Миттєвий експорт коментарів без втрати контексту</li>
+          </ul>
+          <div class="wa-btn">Оплатити безпечно — $29</div>
+          <div class="wa-trust">Картка не потрібна на пробному періоді. Скасування у два кліки.</div>
+          <div class="wa-err">Не вдалося провести платіж. Перевірте термін дії картки або спробуйте іншу.</div>
+        </div>
       </div>
     </div>
   </div>

@@ -2,187 +2,322 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       width: 1600px; height: 900px; overflow: hidden;
-      font-family: "Inter", -apple-system, sans-serif;
-      background: linear-gradient(145deg, #0D1322 0%, #161F33 55%, #0A0E18 100%);
-      display: flex; align-items: center; justify-content: center; padding: 38px;
-    }
-    .scene {
-      position: relative; width: 1520px; height: 820px;
-    }
-
-    /* Main Desktop Window: Real KPI Repair Studio BI App */
-    .bi-window {
-      width: 1320px; height: 730px; border-radius: 18px; overflow: hidden;
-      background: #090E1A; border: 1px solid rgba(148,163,184,0.22);
-      box-shadow: 0 38px 90px rgba(0,0,0,0.6);
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Calibri, sans-serif;
+      background: #FFFFFF; color: #1F2328;
       display: flex; flex-direction: column;
+      user-select: none;
     }
-    .win-bar {
-      height: 38px; background: #0E1526; border-bottom: 1px solid rgba(148,163,184,0.14);
-      display: flex; align-items: center; padding: 0 16px; gap: 14px;
+
+    /* Authentic Excel 365 Top Title Bar */
+    .xl-titlebar {
+      height: 38px; background: #107C41; color: #FFFFFF;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 14px; font-size: 12.5px;
     }
-    .dots { display: flex; gap: 7px; }
-    .dots span { width: 11px; height: 11px; border-radius: 50%; }
-    .win-title { margin: 0 auto; font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: #94A3B8; }
-
-    .bi-body { display: grid; grid-template-columns: 220px 1fr; flex: 1; }
-    .sidebar { background: #070B14; border-right: 1px solid rgba(148,163,184,0.14); padding: 22px 16px; color: #F8FAFC; }
-    .s-brand { display: flex; align-items: center; gap: 10px; font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: 15px; margin-bottom: 26px; }
-    .s-icon { width: 26px; height: 26px; border-radius: 7px; background: linear-gradient(135deg,#10B981,#2563EB); display: grid; place-items: center; font-size: 11px; }
-    .s-item { padding: 9px 12px; border-radius: 8px; font-size: 13px; color: #94A3B8; margin-bottom: 4px; }
-    .s-item.active { background: rgba(59,130,246,0.16); color: #FFFFFF; font-weight: 600; border: 1px solid rgba(59,130,246,0.32); }
-
-    .main { padding: 26px 30px; color: #F8FAFC; }
-    .m-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-    .m-head h1 { font-family: "Plus Jakarta Sans", sans-serif; font-size: 23px; font-weight: 800; }
-    .m-head p { font-size: 13px; color: #94A3B8; margin-top: 3px; }
-    .pill-ok { font-family: "JetBrains Mono", monospace; font-size: 11px; color: #34D399; background: rgba(16,185,129,0.15); border: 1px solid rgba(52,211,153,0.35); padding: 6px 12px; border-radius: 999px; }
-
-    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
-    .kpi { background: #0E1526; border: 1px solid rgba(148,163,184,0.16); border-radius: 13px; padding: 16px; }
-    .kpi-t { display: flex; justify-content: space-between; font-size: 11.5px; color: #94A3B8; margin-bottom: 8px; }
-    .kpi-t b { font-family: "JetBrains Mono", monospace; font-size: 10px; color: #34D399; background: rgba(16,185,129,0.14); padding: 2px 6px; border-radius: 99px; }
-    .kpi strong { font-family: "JetBrains Mono", monospace; font-size: 24px; display: block; color: #FFFFFF; }
-    .kpi small { font-size: 11px; color: #64748B; }
-
-    .mid-row { display: grid; grid-template-columns: 1.8fr 1fr; gap: 16px; align-items: start; }
-    .chart-panel { background: #0E1526; border: 1px solid rgba(148,163,184,0.16); border-radius: 14px; padding: 20px 22px; }
-    .chart-panel h2 { font-family: "Plus Jakarta Sans", sans-serif; font-size: 15px; margin-bottom: 14px; }
-    .audit-panel { background: #0E1526; border: 1px solid rgba(148,163,184,0.16); border-radius: 14px; padding: 18px 20px; }
-    .audit-panel h2 { font-family: "Plus Jakarta Sans", sans-serif; font-size: 14px; margin-bottom: 12px; color: #F8FAFC; }
-    .audit-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid rgba(148,163,184,0.1); font-size: 12px; color: #CBD5E1; }
-    .audit-item:last-child { border-bottom: none; }
-    .audit-item b { font-family: "JetBrains Mono", monospace; font-size: 11px; color: #34D399; }
-
-    /* Realistic Floating Native Excel Sheet Window Overlapping Bottom-Right */
-    .excel-win {
-      position: absolute; right: 0; bottom: 0; width: 790px;
-      background: #FFFFFF; color: #0F172A; border-radius: 14px; overflow: hidden;
-      border: 1px solid rgba(15,23,42,0.22);
-      box-shadow: 0 34px 80px rgba(0,0,0,0.65);
+    .xl-left-tools { display: flex; align-items: center; gap: 14px; }
+    .xl-app-badge {
+      width: 22px; height: 22px; border-radius: 3px; background: #0B5A2E;
+      display: grid; place-items: center; font-weight: 700; font-size: 12px;
     }
-    .xl-top {
-      background: #107C41; color: #FFFFFF; padding: 10px 16px;
-      display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; font-weight: 600;
+    .xl-autosave { display: flex; align-items: center; gap: 6px; font-size: 11.5px; opacity: 0.95; }
+    .toggle-pill { width: 28px; height: 14px; border-radius: 99px; background: #FFFFFF; position: relative; }
+    .toggle-pill::after { content: ""; position: absolute; right: 2px; top: 2px; width: 10px; height: 10px; border-radius: 50%; background: #107C41; }
+    .xl-filename { font-weight: 600; font-size: 12.5px; }
+    .xl-saved { font-size: 11px; opacity: 0.85; font-weight: 400; margin-left: 6px; }
+    .xl-search {
+      width: 340px; height: 24px; background: rgba(255,255,255,0.18); border-radius: 4px;
+      display: flex; align-items: center; padding: 0 10px; font-size: 11.5px; color: rgba(255,255,255,0.85);
     }
-    .xl-formula-bar {
-      background: #F8FAFC; border-bottom: 1px solid #CBD5E1; padding: 8px 14px;
-      display: flex; align-items: center; gap: 12px; font-family: "JetBrains Mono", monospace; font-size: 12px;
-    }
-    .xl-cell-ref { background: #FFFFFF; border: 1px solid #CBD5E1; padding: 3px 10px; border-radius: 4px; font-weight: 700; color: #0F172A; }
-    .xl-fx { color: #107C41; font-weight: 700; }
-    .xl-formula { color: #1E293B; }
+    .xl-win-btns { display: flex; gap: 18px; font-size: 13px; opacity: 0.9; }
 
-    table.xl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
-    table.xl th { background: #F1F5F9; color: #475569; font-weight: 600; padding: 8px 12px; border: 1px solid #E2E8F0; text-align: left; }
-    table.xl td { padding: 8px 12px; border: 1px solid #E2E8F0; font-family: "JetBrains Mono", monospace; font-size: 11.8px; }
-    table.xl td.txt { font-family: "Inter", sans-serif; }
-    table.xl tr.hi td { background: #ECFDF5; font-weight: 700; color: #065F46; }
-    table.xl td.num { text-align: right; }
-    .xl-tabs {
-      background: #F1F5F9; padding: 6px 14px; display: flex; gap: 6px; font-size: 11.5px; border-top: 1px solid #CBD5E1;
+    /* Authentic Excel Ribbon Tabs + Compact Toolbar */
+    .xl-tabs-bar {
+      height: 30px; background: #F3F2F1; border-bottom: 1px solid #E1DFDD;
+      display: flex; align-items: center; padding: 0 12px; gap: 4px; font-size: 12.5px;
     }
-    .xl-tab { padding: 4px 12px; border-radius: 5px; color: #475569; }
-    .xl-tab.active { background: #FFFFFF; color: #107C41; font-weight: 700; border: 1px solid #CBD5E1; }
+    .r-tab { padding: 5px 12px; color: #323130; border-radius: 3px 3px 0 0; }
+    .r-tab.file { background: #107C41; color: #FFFFFF; font-weight: 600; margin-right: 4px; padding: 4px 14px; border-radius: 3px; }
+    .r-tab.active { background: #FFFFFF; color: #107C41; font-weight: 600; border-bottom: 2px solid #107C41; }
+
+    .xl-ribbon {
+      height: 44px; background: #FFFFFF; border-bottom: 1px solid #D2D0CE;
+      display: flex; align-items: center; padding: 0 14px; gap: 12px; font-size: 12px; color: #323130;
+    }
+    .rib-grp { display: flex; align-items: center; gap: 6px; padding-right: 12px; border-right: 1px solid #E1DFDD; height: 28px; }
+    .rib-box { border: 1px solid #C8C6C4; border-radius: 3px; padding: 3px 8px; background: #FFFFFF; font-size: 11.5px; }
+    .rib-btn { padding: 3px 7px; border-radius: 3px; font-size: 12px; }
+    .rib-btn.on { background: #E1DFDD; font-weight: 700; }
+
+    /* Authentic Formula Bar */
+    .xl-fbar {
+      height: 30px; background: #FFFFFF; border-bottom: 1px solid #C8C6C4;
+      display: flex; align-items: center; font-size: 12.5px;
+    }
+    .name-box {
+      width: 96px; height: 100%; border-right: 1px solid #D2D0CE;
+      display: flex; align-items: center; justify-content: center; font-weight: 600; color: #201F1E;
+    }
+    .fx-box {
+      width: 48px; height: 100%; border-right: 1px solid #D2D0CE;
+      display: flex; align-items: center; justify-content: center;
+      font-style: italic; font-family: Georgia, serif; font-weight: 700; color: #605E5C; font-size: 13px;
+    }
+    .formula-input {
+      flex: 1; padding: 0 12px; font-family: Consolas, "Courier New", monospace;
+      font-size: 12.5px; color: #111827;
+    }
+    .f-fn { color: #005A9E; font-weight: 600; }
+    .f-ref { color: #107C41; }
+    .f-ref2 { color: #744DA9; }
+
+    /* Real Excel Worksheet Grid */
+    .sheet-wrap {
+      flex: 1; position: relative; overflow: hidden; background: #FFFFFF;
+    }
+    table.grid {
+      width: 100%; border-collapse: collapse; table-layout: fixed;
+      font-family: Calibri, "Segoe UI", sans-serif; font-size: 13px;
+    }
+    table.grid th {
+      background: #F3F2F1; color: #484644; font-weight: 400; font-size: 11.5px;
+      border: 1px solid #D2D0CE; height: 24px; text-align: center;
+    }
+    table.grid th.col-active { background: #E3F2E8; color: #107C41; font-weight: 700; border-bottom: 2px solid #107C41; }
+    table.grid td {
+      border: 1px solid #E1DFDD; height: 27px; padding: 0 8px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      color: #201F1E; vertical-align: middle;
+    }
+    table.grid td.rh {
+      background: #F3F2F1; color: #484644; font-size: 11.5px; text-align: center;
+      border-right: 1px solid #C8C6C4; padding: 0;
+    }
+    table.grid td.rh.row-active { background: #E3F2E8; color: #107C41; font-weight: 700; border-right: 2px solid #107C41; }
+
+    /* Excel Cell Styles */
+    .title-cell { font-size: 16px; font-weight: 700; color: #0F2942; background: #F8FAFC; border-bottom: 2px solid #1F4E78 !important; }
+    .sub-cell { font-size: 11.5px; color: #605E5C; background: #F8FAFC; }
+    .kpi-lbl { font-size: 11px; color: #605E5C; font-weight: 600; background: #F3F6FA; text-transform: uppercase; letter-spacing: 0.03em; }
+    .kpi-val { font-size: 15px; font-weight: 700; color: #0F2942; background: #FFFFFF; text-align: right; }
+    .kpi-val.grn { color: #107C41; }
+    .tbl-hdr { background: #1F4E78; color: #FFFFFF !important; font-weight: 600; font-size: 12px; }
+    .tbl-hdr.r { text-align: right; }
+    .num { text-align: right; font-variant-numeric: tabular-nums; }
+    .tot-row td { background: #EBF5EE; font-weight: 700; color: #0B5A2E; border-top: 2px solid #107C41 !important; border-bottom: 2px solid #107C41 !important; }
+    .sec-hdr { font-weight: 700; color: #1F4E78; background: #F3F6FA; font-size: 12.5px; }
+    .sub-tbl-hdr { background: #D9E1F2; color: #1F4E78 !important; font-weight: 700; font-size: 12px; }
+    .st-paid { color: #107C41; font-weight: 600; }
+    .st-ref { color: #A4262C; font-weight: 600; background: #FDE7E9; }
+
+    /* Authentic Active Excel Cell Selection Box */
+    .active-cell {
+      position: relative;
+      outline: 2px solid #107C41;
+      outline-offset: -2px;
+      background: #FFFFFF;
+      font-weight: 600;
+    }
+    .active-cell::after {
+      content: ""; position: absolute; right: -1px; bottom: -1px;
+      width: 6px; height: 6px; background: #107C41; border: 1px solid #FFFFFF;
+    }
+
+    /* Native Embedded Excel Chart Floating Over H4:K18 */
+    .excel-chart {
+      position: absolute; top: 106px; right: 26px; width: 525px; height: 360px;
+      background: #FFFFFF; border: 1px solid #BFBFBF;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      padding: 16px 18px 12px;
+    }
+    .ec-title { text-align: center; font-size: 14px; font-weight: 600; color: #595959; margin-bottom: 8px; }
+    .ec-legend { display: flex; justify-content: center; gap: 22px; font-size: 11.5px; color: #595959; margin-top: 4px; }
+    .ec-leg-item { display: flex; align-items: center; gap: 6px; }
+    .ec-swatch { width: 10px; height: 10px; display: inline-block; }
+
+    /* Native Audit Note Box below chart over H19:K25 */
+    .excel-note {
+      position: absolute; top: 484px; right: 26px; width: 525px;
+      background: #F8FAFC; border: 1px solid #D2D0CE; padding: 12px 16px;
+      font-size: 12px; color: #323130;
+    }
+    .excel-note h4 { font-size: 12.5px; color: #1F4E78; margin-bottom: 8px; border-bottom: 1px solid #D9E1F2; padding-bottom: 4px; }
+    .note-row { display: flex; justify-content: space-between; padding: 3px 0; border-bottom: 1px dotted #E1DFDD; }
+    .note-row:last-child { border-bottom: none; }
+    .note-row b { color: #107C41; font-family: Consolas, monospace; font-size: 11.5px; }
+
+    /* Authentic Bottom Sheet Tabs & Status Bar */
+    .xl-bottom {
+      height: 28px; background: #F3F2F1; border-top: 1px solid #C8C6C4;
+      display: flex; align-items: center; padding: 0 14px; gap: 4px; font-size: 12px;
+    }
+    .sheet-nav { color: #605E5C; margin-right: 12px; letter-spacing: 5px; font-size: 11px; }
+    .s-tab { padding: 4px 14px; color: #484644; border-right: 1px solid #D2D0CE; }
+    .s-tab.active { background: #FFFFFF; color: #107C41; font-weight: 700; border-bottom: 3px solid #107C41; margin-top: -1px; }
+    .s-plus { width: 22px; height: 22px; border-radius: 50%; border: 1px solid #A19F9D; display: grid; place-items: center; color: #484644; margin-left: 6px; font-size: 13px; }
+
+    .xl-status {
+      height: 24px; background: #107C41; color: #FFFFFF;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 14px; font-size: 11.5px;
+    }
+    .st-stats { display: flex; gap: 22px; opacity: 0.95; }
   </style>
 </head>
 <body>
-  <div class="scene">
-    <div class="bi-window">
-      <div class="win-bar">
-        <div class="dots"><span style="background:#FF5F56"></span><span style="background:#FFBD2E"></span><span style="background:#27C93F"></span></div>
-        <div class="win-title">KPI Repair Studio — Executive_KPI_Dashboard_Fixed.xlsx</div>
-      </div>
-      <div class="bi-body">
-        <div class="sidebar">
-          <div class="s-brand"><span class="s-icon">XL</span>KPI Repair Studio</div>
-          <div class="s-item active">Executive Overview</div>
-          <div class="s-item">Clean Ledger &amp; Formulas</div>
-          <div class="s-item">Before vs. After Diff</div>
-          <div class="s-item">Google Apps Script</div>
-        </div>
-        <div class="main">
-          <div class="m-head">
-            <div><h1>Executive KPI Workbook &amp; Formula Repair</h1><p>Reconciled multi-channel export · 2 duplicates removed · 1 refund excluded from paid revenue</p></div>
-            <span class="pill-ok">0 FORMULA ERRORS</span>
-          </div>
-          <div class="kpis">
-            <div class="kpi"><div class="kpi-t"><span>Net Paid Revenue</span><b>=SUMIF</b></div><strong>$22,741.75</strong><small>8 verified paid orders</small></div>
-            <div class="kpi"><div class="kpi-t"><span>Direct Expenses</span><b>PARSED</b></div><strong>$7,880.75</strong><small>Currency text converted</small></div>
-            <div class="kpi"><div class="kpi-t"><span>Net Profit</span><b>=G-H</b></div><strong style="color:#34D399">$14,861.00</strong><small>Live recalculation</small></div>
-            <div class="kpi"><div class="kpi-t"><span>Gross Margin</span><b>=IFERROR</b></div><strong>65.3%</strong><small>Q1 2026 reconciled</small></div>
-          </div>
-          <div class="mid-row">
-            <div class="chart-panel">
-              <h2>Monthly Revenue vs. Net Profit (Q1 2026)</h2>
-              <svg viewBox="0 0 560 220" width="100%" height="220">
-                <line x1="30" y1="30" x2="540" y2="30" stroke="rgba(148,163,184,0.12)" stroke-dasharray="3 3"/>
-                <line x1="30" y1="95" x2="540" y2="95" stroke="rgba(148,163,184,0.12)" stroke-dasharray="3 3"/>
-                <line x1="30" y1="168" x2="540" y2="168" stroke="rgba(148,163,184,0.22)"/>
-                <rect x="78" y="94" width="46" height="74" rx="6" fill="#3B82F6"/>
-                <rect x="132" y="120" width="46" height="48" rx="6" fill="#10B981"/>
-                <text x="101" y="86" text-anchor="middle" fill="#CBD5E1" font-size="11.5" font-family="JetBrains Mono">$6.3k</text>
-                <text x="155" y="112" text-anchor="middle" fill="#34D399" font-size="11.5" font-family="JetBrains Mono">$4.0k</text>
-                <text x="128" y="192" text-anchor="middle" fill="#94A3B8" font-size="12">Jan 2026</text>
+  <div class="xl-titlebar">
+    <div class="xl-left-tools">
+      <div class="xl-app-badge">X</div>
+      <div class="xl-autosave"><span>AutoSave</span><div class="toggle-pill"></div><span>On</span></div>
+      <div class="xl-filename">Executive_KPI_Dashboard_Fixed.xlsx <span class="xl-saved">— Saved</span></div>
+    </div>
+    <div class="xl-search">Search (Alt+Q)</div>
+    <div class="xl-win-btns"><span>—</span><span>□</span><span>✕</span></div>
+  </div>
 
-                <rect x="242" y="99" width="46" height="69" rx="6" fill="#3B82F6"/>
-                <rect x="296" y="123" width="46" height="45" rx="6" fill="#10B981"/>
-                <text x="265" y="91" text-anchor="middle" fill="#CBD5E1" font-size="11.5" font-family="JetBrains Mono">$5.9k</text>
-                <text x="319" y="115" text-anchor="middle" fill="#34D399" font-size="11.5" font-family="JetBrains Mono">$3.8k</text>
-                <text x="292" y="192" text-anchor="middle" fill="#94A3B8" font-size="12">Feb 2026</text>
+  <div class="xl-tabs-bar">
+    <span class="r-tab file">File</span>
+    <span class="r-tab active">Home</span>
+    <span class="r-tab">Insert</span>
+    <span class="r-tab">Page Layout</span>
+    <span class="r-tab">Formulas</span>
+    <span class="r-tab">Data</span>
+    <span class="r-tab">Review</span>
+    <span class="r-tab">View</span>
+  </div>
 
-                <rect x="406" y="42" width="46" height="126" rx="6" fill="#3B82F6"/>
-                <rect x="460" y="84" width="46" height="84" rx="6" fill="#10B981"/>
-                <text x="429" y="34" text-anchor="middle" fill="#CBD5E1" font-size="11.5" font-family="JetBrains Mono">$10.6k</text>
-                <text x="483" y="76" text-anchor="middle" fill="#34D399" font-size="11.5" font-family="JetBrains Mono">$7.1k</text>
-                <text x="456" y="192" text-anchor="middle" fill="#94A3B8" font-size="12">Mar 2026</text>
-              </svg>
-            </div>
-            <div class="audit-panel">
-              <h2>Automated QA Checks</h2>
-              <div class="audit-item"><span>Duplicate rows purged</span><b>2 FIXED</b></div>
-              <div class="audit-item"><span>Text currency parsed</span><b>11 CELLS</b></div>
-              <div class="audit-item"><span>Mixed dates normalized</span><b>ISO-8601</b></div>
-              <div class="audit-item"><span>Refund isolated</span><b>EXCLUDED</b></div>
-              <div class="audit-item"><span>Original backup tab</span><b>INTACT</b></div>
-            </div>
-          </div>
-        </div>
+  <div class="xl-ribbon">
+    <div class="rib-grp"><span class="rib-box">Calibri</span><span class="rib-box">11</span><span class="rib-btn on">B</span><span class="rib-btn"><i>I</i></span><span class="rib-btn"><u>U</u></span></div>
+    <div class="rib-grp"><span class="rib-box">Accounting ($)</span><span class="rib-btn">%</span><span class="rib-btn">,</span><span class="rib-btn">.00</span></div>
+    <div class="rib-grp"><span class="rib-btn">Conditional Formatting</span><span class="rib-btn">Format as Table</span></div>
+    <div class="rib-grp" style="border:none;"><span class="rib-btn">Σ AutoSum</span><span class="rib-btn">Sort &amp; Filter</span></div>
+  </div>
+
+  <div class="xl-fbar">
+    <div class="name-box">C8</div>
+    <div class="fx-box">fx</div>
+    <div class="formula-input">=<span class="f-fn">SUMIF</span>(<span class="f-ref">Clean_Transactions!$C$2:$C$10</span>, <span class="f-ref2">B8</span>, <span class="f-ref">Clean_Transactions!$G$2:$G$10</span>)</div>
+  </div>
+
+  <div class="sheet-wrap">
+    <table class="grid">
+      <colgroup>
+        <col style="width:40px" />
+        <col style="width:125px" />
+        <col style="width:130px" />
+        <col style="width:125px" />
+        <col style="width:125px" />
+        <col style="width:110px" />
+        <col style="width:185px" />
+        <col style="width:180px" />
+        <col style="width:190px" />
+        <col style="width:190px" />
+        <col style="width:200px" />
+      </colgroup>
+      <thead>
+        <tr>
+          <th></th><th>A</th><th>B</th><th class="col-active">C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th><th>J</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td class="rh">1</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="rh">2</td><td></td><td colspan="6" class="title-cell">Q1 2026 — Reconciled Sales, Expenses &amp; Margin Summary</td><td></td><td></td><td></td></tr>
+        <tr><td class="rh">3</td><td></td><td colspan="6" class="sub-cell">Source: Clean_Transactions (2 duplicate rows removed · 1 refund excluded · 0 formula errors)</td><td></td><td></td><td></td></tr>
+        <tr><td class="rh">4</td><td></td><td class="kpi-lbl">Net Paid Revenue</td><td class="kpi-lbl">Direct Expenses</td><td class="kpi-lbl">Net Profit</td><td class="kpi-lbl">Gross Margin</td><td class="kpi-lbl">Verified Orders</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="rh">5</td><td></td><td class="kpi-val">$22,741.75</td><td class="kpi-val">$7,880.75</td><td class="kpi-val grn">$14,861.00</td><td class="kpi-val">65.3%</td><td class="kpi-val">8 Paid</td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="rh">6</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="rh">7</td><td></td><td class="tbl-hdr">Month</td><td class="tbl-hdr r">Paid Revenue</td><td class="tbl-hdr r">Direct Expenses</td><td class="tbl-hdr r">Net Profit</td><td class="tbl-hdr r">Margin %</td><td class="tbl-hdr">Reconciliation Note</td><td></td><td></td><td></td></tr>
+        <tr><td class="rh row-active">8</td><td></td><td>2026-01</td><td class="num active-cell">$6,250.50</td><td class="num">$2,270.25</td><td class="num">$3,980.25</td><td class="num">63.7%</td><td>1 duplicate order purged</td><td></td><td></td><td></td></tr>
+        <tr><td class="rh">9</td><td></td><td>2026-02</td><td class="num">$5,850.75</td><td class="num">$2,070.50</td><td class="num">$3,780.25</td><td class="num">64.6%</td><td>1 refunded row excluded</td><td></td><td></td><td></td></tr>
+        <tr><td class="rh">10</td><td></td><td>2026-03</td><td class="num">$10,640.50</td><td class="num">$3,540.00</td><td class="num">$7,100.50</td><td class="num">66.7%</td><td>1 duplicate order purged</td><td></td><td></td><td></td></tr>
+        <tr class="tot-row"><td class="rh">11</td><td></td><td>Q1 TOTAL</td><td class="num">$22,741.75</td><td class="num">$7,880.75</td><td class="num">$14,861.00</td><td class="num">65.3%</td><td>Verified · 0 #VALUE! errors</td><td></td><td></td><td></td></tr>
+        <tr><td class="rh">12</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="rh">13</td><td></td><td colspan="6" class="sec-hdr">Cleaned Transaction Ledger Preview (linked from Clean_Transactions)</td><td></td><td></td><td></td></tr>
+        <tr><td class="rh">14</td><td></td><td class="sub-tbl-hdr">Invoice ID</td><td class="sub-tbl-hdr">Date (ISO)</td><td class="sub-tbl-hdr">Client</td><td class="sub-tbl-hdr r">Gross</td><td class="sub-tbl-hdr r">Expense</td><td class="sub-tbl-hdr">Status</td><td></td><td></td><td></td></tr>
+        <tr><td class="rh">15</td><td></td><td>INV-1041</td><td>2026-01-04</td><td>Northwind Retail</td><td class="num">$2,450.00</td><td class="num">$890.00</td><td class="st-paid">Paid</td><td></td><td></td><td></td></tr>
+        <tr><td class="rh">16</td><td></td><td>INV-1042</td><td>2026-01-18</td><td>BluePeak Logistics</td><td class="num">$3,800.50</td><td class="num">$1,380.25</td><td class="st-paid">Paid</td><td></td><td></td><td></td></tr>
+        <tr><td class="rh">17</td><td></td><td>INV-1045</td><td>2026-02-02</td><td>Harbor Studio</td><td class="num">$1,920.00</td><td class="num">$640.50</td><td class="st-paid">Paid</td><td></td><td></td><td></td></tr>
+        <tr><td class="rh">18</td><td></td><td>INV-1046</td><td>2026-02-11</td><td>Apex Supply Co.</td><td class="num">$0.00</td><td class="num">$0.00</td><td class="st-ref">Refunded (Excluded)</td><td></td><td></td><td></td></tr>
+        <tr><td class="rh">19</td><td></td><td>INV-1048</td><td>2026-02-23</td><td>Vantage Health</td><td class="num">$3,930.75</td><td class="num">$1,430.00</td><td class="st-paid">Paid</td><td></td><td></td><td></td></tr>
+        <tr><td class="rh">20</td><td></td><td>INV-1051</td><td>2026-03-05</td><td>Nordic Solar GmbH</td><td class="num">$4,120.50</td><td class="num">$1,320.00</td><td class="st-paid">Paid</td><td></td><td></td><td></td></tr>
+        <tr><td class="rh">21</td><td></td><td>INV-1053</td><td>2026-03-14</td><td>ClearDesk Labs</td><td class="num">$3,680.00</td><td class="num">$1,180.00</td><td class="st-paid">Paid</td><td></td><td></td><td></td></tr>
+        <tr><td class="rh">22</td><td></td><td>INV-1056</td><td>2026-03-27</td><td>Kestrel Media</td><td class="num">$2,840.00</td><td class="num">$1,040.00</td><td class="st-paid">Paid</td><td></td><td></td><td></td></tr>
+        <tr><td class="rh">23</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="rh">24</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+        <tr><td class="rh">25</td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+      </tbody>
+    </table>
+
+    <!-- Native Excel Embedded Clustered Column Chart -->
+    <div class="excel-chart">
+      <div class="ec-title">Q1 2026 Paid Revenue vs. Net Profit</div>
+      <svg viewBox="0 0 480 265" width="100%" height="265">
+        <!-- Y-axis gridlines & labels -->
+        <line x1="56" y1="26" x2="462" y2="26" stroke="#D9D9D9" stroke-width="1"/>
+        <text x="48" y="30" text-anchor="end" fill="#595959" font-size="11">$12,000</text>
+        <line x1="56" y1="74" x2="462" y2="74" stroke="#D9D9D9" stroke-width="1"/>
+        <text x="48" y="78" text-anchor="end" fill="#595959" font-size="11">$9,000</text>
+        <line x1="56" y1="122" x2="462" y2="122" stroke="#D9D9D9" stroke-width="1"/>
+        <text x="48" y="126" text-anchor="end" fill="#595959" font-size="11">$6,000</text>
+        <line x1="56" y1="170" x2="462" y2="170" stroke="#D9D9D9" stroke-width="1"/>
+        <text x="48" y="174" text-anchor="end" fill="#595959" font-size="11">$3,000</text>
+        <line x1="56" y1="218" x2="462" y2="218" stroke="#A6A6A6" stroke-width="1.2"/>
+        <text x="48" y="222" text-anchor="end" fill="#595959" font-size="11">$0</text>
+
+        <!-- Jan -->
+        <rect x="92" y="118" width="38" height="100" fill="#2F5597"/>
+        <rect x="136" y="154" width="38" height="64" fill="#548235"/>
+        <text x="111" y="112" text-anchor="middle" fill="#404040" font-size="10.5">$6,251</text>
+        <text x="155" y="148" text-anchor="middle" fill="#404040" font-size="10.5">$3,980</text>
+        <text x="133" y="240" text-anchor="middle" fill="#595959" font-size="11.5">2026-01</text>
+
+        <!-- Feb -->
+        <rect x="220" y="124" width="38" height="94" fill="#2F5597"/>
+        <rect x="264" y="157" width="38" height="61" fill="#548235"/>
+        <text x="239" y="118" text-anchor="middle" fill="#404040" font-size="10.5">$5,851</text>
+        <text x="283" y="151" text-anchor="middle" fill="#404040" font-size="10.5">$3,780</text>
+        <text x="261" y="240" text-anchor="middle" fill="#595959" font-size="11.5">2026-02</text>
+
+        <!-- Mar -->
+        <rect x="348" y="48" width="38" height="170" fill="#2F5597"/>
+        <rect x="392" y="104" width="38" height="114" fill="#548235"/>
+        <text x="367" y="42" text-anchor="middle" fill="#404040" font-size="10.5">$10,641</text>
+        <text x="411" y="98" text-anchor="middle" fill="#404040" font-size="10.5">$7,101</text>
+        <text x="389" y="240" text-anchor="middle" fill="#595959" font-size="11.5">2026-03</text>
+      </svg>
+      <div class="ec-legend">
+        <span class="ec-leg-item"><i class="ec-swatch" style="background:#2F5597"></i>Paid Revenue</span>
+        <span class="ec-leg-item"><i class="ec-swatch" style="background:#548235"></i>Net Profit</span>
       </div>
     </div>
 
-    <!-- Real Native Microsoft Excel Window Preview -->
-    <div class="excel-win">
-      <div class="xl-top">
-        <span>Microsoft Excel — Executive_KPI_Dashboard_Fixed.xlsx</span>
-        <span style="font-family:monospace;font-size:11px;opacity:0.9;">AUTO-RECALCULATE: ON</span>
-      </div>
-      <div class="xl-formula-bar">
-        <span class="xl-cell-ref">B7</span>
-        <span class="xl-fx">fx</span>
-        <span class="xl-formula">=SUMIF(Clean_Transactions!C2:C10, A7, Clean_Transactions!G2:G10)</span>
-      </div>
-      <table class="xl">
-        <thead>
-          <tr><th>Month</th><th class="num">Paid Revenue</th><th class="num">Expenses</th><th class="num">Net Profit</th><th class="num">Margin %</th><th>Audit Status</th></tr>
-        </thead>
-        <tbody>
-          <tr><td>2026-01</td><td class="num">$6,250.50</td><td class="num">$2,270.25</td><td class="num">$3,980.25</td><td class="num">63.7%</td><td class="txt">1 duplicate removed</td></tr>
-          <tr><td>2026-02</td><td class="num">$5,850.75</td><td class="num">$2,070.50</td><td class="num">$3,780.25</td><td class="num">64.6%</td><td class="txt">1 refund excluded</td></tr>
-          <tr><td>2026-03</td><td class="num">$10,640.50</td><td class="num">$3,540.00</td><td class="num">$7,100.50</td><td class="num">66.7%</td><td class="txt">1 duplicate removed</td></tr>
-          <tr class="hi"><td>Q1 TOTAL</td><td class="num">$22,741.75</td><td class="num">$7,880.75</td><td class="num">$14,861.00</td><td class="num">65.3%</td><td class="txt">Verified · 0 errors</td></tr>
-        </tbody>
-      </table>
-      <div class="xl-tabs">
-        <span class="xl-tab active">Executive_Dashboard</span>
-        <span class="xl-tab">Clean_Transactions</span>
-        <span class="xl-tab">Raw_Before_Cleanup</span>
-      </div>
+    <div class="excel-note">
+      <h4>Workbook Cleanup &amp; Formula Audit Log</h4>
+      <div class="note-row"><span>Currency strings converted to numeric values</span><b>11 cells fixed</b></div>
+      <div class="note-row"><span>Duplicate invoice IDs removed (INV-1041, INV-1051)</span><b>2 rows removed</b></div>
+      <div class="note-row"><span>Refunded transaction isolated from Paid Revenue</span><b>INV-1046 excluded</b></div>
+      <div class="note-row"><span>Original unedited export preserved in backup tab</span><b>Raw_Before_Cleanup</b></div>
+    </div>
+  </div>
+
+  <div class="xl-bottom">
+    <span class="sheet-nav">◀ ▶</span>
+    <span class="s-tab active">Executive_Dashboard</span>
+    <span class="s-tab">Clean_Transactions</span>
+    <span class="s-tab">Raw_Before_Cleanup</span>
+    <span class="s-plus">+</span>
+  </div>
+
+  <div class="xl-status">
+    <span>Ready</span>
+    <div class="st-stats">
+      <span>Average: $7,580.58</span>
+      <span>Count: 3</span>
+      <span>Sum: $22,741.75</span>
+      <span>100%</span>
     </div>
   </div>
 </body>
