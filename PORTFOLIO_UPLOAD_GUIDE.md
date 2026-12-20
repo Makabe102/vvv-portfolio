@@ -43,7 +43,7 @@
   `COFFEE TIME Cafe Logo & Brand Kit`
 - **Description (copy-paste):**
   ```text
-  Cluttered clip-art cafe logos blur into an unreadable smudge on paper cups, loyalty stamps, and social avatars. I designed the COFFEE TIME identity around a clean negative-space espresso cup and 10:10 clock dial, delivered as scalable vector SVGs including a circular roastery seal, horizontal wordmark, and lid sticker.
+  Cluttered cafe logos blur into an unreadable smudge on paper cups, labels, and loyalty stamps. I created a clean, minimalist brand identity for COFFEE TIME combining a simple cup-and-clock icon with crisp serif typography, shown across a takeaway cup sleeve, matte forest-green coffee bag, and embossed business card. Delivered as scalable vector SVGs ready for print and digital use.
   ```
 
 ---
