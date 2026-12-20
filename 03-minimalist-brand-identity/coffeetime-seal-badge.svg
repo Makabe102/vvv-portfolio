@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="COFFEE TIME Roastery Stamp Seal">
+  <defs>
+    <path id="topArc" d="M 76,200 A 124,124 0 1,1 324,200"/>
+    <path id="botArc" d="M 56,200 A 144,144 0 0,0 344,200"/>
+  </defs>
+  <circle cx="200" cy="200" r="196" fill="#F4EFE6" stroke="#1B1410" stroke-width="4"/>
+  <circle cx="200" cy="200" r="182" fill="none" stroke="#1B1410" stroke-width="1.5" opacity="0.45"/>
+  <circle cx="200" cy="200" r="98" fill="none" stroke="#1B1410" stroke-width="2"/>
+  <!-- Arched Modern Roastery Typography -->
+  <text fill="#1B1410" font-family="Georgia, 'Times New Roman', serif" font-size="31" font-weight="700" letter-spacing="7">
+    <textPath href="#topArc" startOffset="50%" text-anchor="middle">COFFEE TIME</textPath>
+  </text>
+  <text fill="#C8643B" font-family="'Segoe UI', Inter, sans-serif" font-size="14" font-weight="700" letter-spacing="4.5">
+    <textPath href="#botArc" startOffset="50%" text-anchor="middle">SPECIALTY ROASTERY · EST. 2026</textPath>
+  </text>
+  <!-- Center Cup + Clock Mark -->
+  <g transform="translate(106,108) scale(0.47)">
+    <path d="M174 136 C166 116, 184 104, 176 84" fill="none" stroke="#C8643B" stroke-width="9" stroke-linecap="round"/>
+    <path d="M204 130 C196 108, 214 94, 206 72" fill="none" stroke="#C8643B" stroke-width="9" stroke-linecap="round"/>
+    <path d="M122 162 H260 V222 C260 264, 229 294, 191 294 C153 294, 122 264, 122 222 Z" fill="#1B1410"/>
+    <path d="M258 178 H282 C300 178, 312 191, 312 208 C312 225, 300 238, 282 238 H256" fill="none" stroke="#1B1410" stroke-width="16" stroke-linecap="round"/>
+    <circle cx="191" cy="222" r="40" fill="none" stroke="#F4EFE6" stroke-width="6.5"/>
+    <line x1="191" y1="222" x2="171" y2="206" stroke="#F4EFE6" stroke-width="7" stroke-linecap="round"/>
+    <line x1="191" y1="222" x2="214" y2="203" stroke="#C8643B" stroke-width="6.5" stroke-linecap="round"/>
+    <circle cx="191" cy="222" r="6" fill="#F4EFE6"/>
+    <line x1="120" y1="312" x2="264" y2="312" stroke="#1B1410" stroke-width="9" stroke-linecap="round"/>
+  </g>
+</svg>

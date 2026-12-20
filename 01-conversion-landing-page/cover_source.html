@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 1600px; height: 900px; overflow: hidden;
+      font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
+      background: linear-gradient(135deg, #0D1017 0%, #171D28 100%);
+      display: flex; align-items: center; justify-content: center; padding: 40px;
+    }
+    .canvas {
+      width: 100%; height: 100%; display: grid;
+      grid-template-columns: 0.56fr 68px 1.54fr; align-items: center; gap: 10px;
+    }
+    .badge {
+      display: inline-block; font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 700; letter-spacing: 0.08em;
+      padding: 7px 15px; border-radius: 999px; margin-bottom: 14px;
+    }
+    .badge.before { background: rgba(239,68,68,0.18); color: #FCA5A5; border: 1px solid rgba(248,113,113,0.35); }
+    .badge.after { background: rgba(245,158,11,0.16); color: #FDE68A; border: 1px solid rgba(251,191,36,0.35); }
+
+    .before-card {
+      background: #F8FAFC; border: 1px solid #CBD5E1; border-radius: 18px;
+      padding: 22px; box-shadow: 0 18px 40px rgba(0,0,0,0.35);
+    }
+    .legacy-bar { display: flex; gap: 6px; margin-bottom: 14px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; background: #CBD5E1; }
+    .legacy-box { background: #ffffff; border: 1px solid #D1D5DB; padding: 15px; border-radius: 8px; color: #64748B; font-size: 12.5px; line-height: 1.5; }
+    .legacy-box h3 { color: #334155; font-size: 16px; margin-bottom: 6px; font-family: Georgia, serif; }
+    .legacy-issues { margin-top: 14px; display: flex; flex-direction: column; gap: 8px; }
+    .issue { background: #FEF2F2; border-left: 3px solid #DC2626; padding: 8px 11px; border-radius: 6px; font-size: 12.5px; font-weight: 600; color: #7F1D1D; }
+
+    .arrow-col { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+    .arrow-circle { width: 52px; height: 52px; border-radius: 50%; background: #F59E0B; color: #0B0D11; display: grid; place-items: center; font-size: 24px; font-weight: 800; box-shadow: 0 12px 28px rgba(245,158,11,0.35); }
+    .arrow-label { font-family: "JetBrains Mono", monospace; font-size: 11px; font-weight: 700; color: #CBD5E1; letter-spacing: 0.08em; }
+
+    /* AFTER CARD — Exact 1:1 Cinematic Full-Bleed Architectural SOLARIS Match */
+    .after-frame {
+      position: relative; height: 670px; border-radius: 24px; overflow: hidden;
+      border: 1.5px solid rgba(255,255,255,0.2); box-shadow: 0 32px 80px rgba(0,0,0,0.6);
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .after-bg {
+      position: absolute; inset: 0;
+      background: url("assets/hero_architecture.jpg") center center / cover no-repeat;
+    }
+    .after-scrim {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(180deg, rgba(11,13,17,0.52) 0%, rgba(11,13,17,0.12) 38%, rgba(11,13,17,0.72) 74%, rgba(11,13,17,0.94) 100%),
+        linear-gradient(90deg, rgba(11,13,17,0.75) 0%, rgba(11,13,17,0.2) 60%, rgba(11,13,17,0.06) 100%);
+    }
+    .after-top {
+      position: relative; z-index: 2; padding: 24px 32px;
+      display: flex; justify-content: space-between; align-items: center;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; color: #FFFFFF; font-weight: 700; font-size: 14px; letter-spacing: 0.24em; }
+    .nav-links { display: flex; gap: 22px; align-items: center; font-size: 12.5px; color: rgba(255,255,255,0.85); }
+    .nav-cta { background: #FFFFFF; color: #0B0D11; padding: 8px 16px; border-radius: 999px; font-weight: 700; }
+
+    .after-bottom {
+      position: relative; z-index: 2; padding: 0 34px 34px;
+      display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 26px; align-items: flex-end;
+    }
+    .kicker {
+      display: inline-block; font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+      color: #FDE68A; background: rgba(11,13,17,0.6); border: 1px solid rgba(253,230,138,0.3);
+      padding: 6px 13px; border-radius: 999px; margin-bottom: 16px;
+    }
+    .after-bottom h1 {
+      font-family: "Instrument Serif", Georgia, serif; font-size: 64px; font-weight: 400;
+      line-height: 0.96; letter-spacing: -0.025em; color: #FFFFFF; margin-bottom: 14px;
+    }
+    .after-bottom h1 em { font-style: italic; color: #FBBF24; }
+    .after-bottom p { font-size: 14.5px; color: rgba(244,242,236,0.86); line-height: 1.5; margin-bottom: 20px; max-width: 480px; }
+    .ctas { display: flex; gap: 10px; }
+    .btn-w { background: #FFFFFF; color: #0B0D11; padding: 11px 20px; border-radius: 999px; font-weight: 700; font-size: 13px; }
+    .btn-g { background: rgba(255,255,255,0.14); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.3); padding: 11px 18px; border-radius: 999px; font-weight: 600; font-size: 13px; }
+
+    .glass-box {
+      background: rgba(11,13,17,0.62); backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,0.18); border-radius: 18px; padding: 20px; color: #FFFFFF;
+    }
+    .g-top { display: flex; justify-content: space-between; font-family: "JetBrains Mono", monospace; font-size: 10.5px; color: #94A3B8; padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,0.12); }
+    .g-top strong { color: #34D399; }
+    .g-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .g-row strong { display: block; font-size: 20px; font-weight: 800; }
+    .g-row span { font-size: 11px; color: #CBD5E1; }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div>
+      <span class="badge before">BEFORE · GENERIC TEMPLATE</span>
+      <div class="before-card">
+        <div class="legacy-bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+        <div class="legacy-box">
+          <h3>Welcome to Our Solar Company</h3>
+          <p>We provide solar panels since 2012. Call our office Monday to Friday for pricing and fill out our PDF form...</p>
+        </div>
+        <div class="legacy-issues">
+          <div class="issue">No real photography — lifeless flat boxes</div>
+          <div class="issue">Slow 4.8s load &amp; broken mobile menu</div>
+          <div class="issue">No ROI model &amp; generic stock look</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arrow-col">
+      <div class="arrow-circle">&#8594;</div>
+      <div class="arrow-label">REBUILT</div>
+    </div>
+
+    <div>
+      <span class="badge after">AFTER · FULL-BLEED ARCHITECTURAL REDESIGN</span>
+      <div class="after-frame">
+        <div class="after-bg"></div>
+        <div class="after-scrim"></div>
+        <div class="after-top">
+          <div class="brand">
+            <svg width="26" height="26" viewBox="0 0 100 100" fill="none"><g transform="rotate(45 50 50)"><path d="M 18,18 L 31,18 L 31,69 L 63,69 L 63,82 L 18,82 Z" fill="#FFFFFF"/><path d="M 82,82 L 69,82 L 69,31 L 37,31 L 37,18 L 82,18 Z" fill="#FFFFFF"/><rect x="38" y="38" width="24" height="24" fill="#FBBF24"/></g></svg>
+            SOLARIS
+          </div>
+          <div class="nav-links"><span>Architecture</span><span>Savings Model</span><span>Packages</span><span class="nav-cta">Free Roof Audit</span></div>
+        </div>
+        <div class="after-bottom">
+          <div>
+            <span class="kicker">European Architectural Energy · 1-Day Install</span>
+            <h1>Quiet power for <em>modern</em> architecture.</h1>
+            <p>All-black rooftop solar arrays and silent LFP home batteries designed to blend into contemporary homes at a locked written price.</p>
+            <div class="ctas"><span class="btn-w">Model Your 10-Year Savings</span><span class="btn-g">Free Roof Audit</span></div>
+          </div>
+          <div class="glass-box">
+            <div class="g-top"><span>PERFORMANCE</span><strong>-72% GRID SPEND</strong></div>
+            <div class="g-row">
+              <div><strong>420+</strong><span>Roofs active</span></div>
+              <div><strong>1 Day</strong><span>Clean install</span></div>
+              <div><strong>25 Yrs</strong><span>Warranty</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

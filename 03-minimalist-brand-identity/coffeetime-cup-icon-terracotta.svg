@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="COFFEE TIME Terracotta Lid Sticker">
+  <circle cx="200" cy="200" r="200" fill="#C8643B"/>
+  <circle cx="200" cy="200" r="176" fill="none" stroke="#F4EFE6" stroke-width="2.5" stroke-dasharray="4 6" opacity="0.65"/>
+  <g transform="translate(8,10) scale(0.96)">
+    <path d="M174 140 C166 120, 184 108, 176 88" fill="none" stroke="#F4EFE6" stroke-width="7.5" stroke-linecap="round"/>
+    <path d="M204 134 C196 112, 214 98, 206 76" fill="none" stroke="#F4EFE6" stroke-width="7.5" stroke-linecap="round"/>
+    <path d="M122 162 H260 V222 C260 264, 229 294, 191 294 C153 294, 122 264, 122 222 Z" fill="#F4EFE6"/>
+    <path d="M258 178 H282 C300 178, 312 191, 312 208 C312 225, 300 238, 282 238 H256" fill="none" stroke="#F4EFE6" stroke-width="15" stroke-linecap="round"/>
+    <circle cx="191" cy="222" r="42" fill="none" stroke="#1B1410" stroke-width="6"/>
+    <line x1="191" y1="222" x2="170" y2="205" stroke="#1B1410" stroke-width="6.5" stroke-linecap="round"/>
+    <line x1="191" y1="222" x2="215" y2="202" stroke="#C8643B" stroke-width="6" stroke-linecap="round"/>
+    <circle cx="191" cy="222" r="5.5" fill="#1B1410"/>
+    <line x1="118" y1="312" x2="266" y2="312" stroke="#F4EFE6" stroke-width="8" stroke-linecap="round"/>
+  </g>
+</svg>

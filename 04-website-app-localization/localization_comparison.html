@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClearDesk — Interactive EN ↔ UK App &amp; Subtitle Localization Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #070b14;
+      --surface: #0e1628;
+      --line: rgba(148, 163, 184, 0.16);
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --blue: #2563eb;
+      --green: #10b981;
+      --red: #ef4444;
+      --font-display: "Plus Jakarta Sans", -apple-system, sans-serif;
+      --font-sans: "Inter", -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: var(--font-sans); background: var(--bg); color: var(--ink); line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 32px 28px 64px; }
+
+    .top {
+      display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 18px;
+      padding-bottom: 24px; margin-bottom: 28px; border-bottom: 1px solid var(--line);
+    }
+    .eyebrow { font-family: var(--font-mono); font-size: 0.74rem; color: #38bdf8; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+    h1 { font-family: var(--font-display); font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; letter-spacing: -0.025em; margin-bottom: 6px; }
+    .top p { color: var(--muted); font-size: 0.94rem; max-width: 620px; }
+    .back-link { color: #94a3b8; text-decoration: none; font-size: 0.86rem; font-weight: 500; }
+    .back-link:hover { color: #ffffff; }
+
+    /* Live 3-Mode Language Switcher */
+    .switcher-bar {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+      background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px;
+      margin-bottom: 24px;
+    }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+    .tab-btn {
+      background: transparent; color: #cbd5e1; border: 1px solid transparent;
+      padding: 9px 16px; border-radius: 9px; font-family: var(--font-sans); font-size: 0.87rem; font-weight: 600;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .tab-btn:hover { background: rgba(255,255,255,0.05); }
+    .tab-btn.active[data-lang="uk"] { background: rgba(16,185,129,0.16); border-color: rgba(52,211,153,0.45); color: #6ee7b7; }
+    .tab-btn.active[data-lang="en"] { background: rgba(59,130,246,0.18); border-color: rgba(96,165,250,0.45); color: #93c5fd; }
+    .tab-btn.active[data-lang="raw"] { background: rgba(239,68,68,0.16); border-color: rgba(248,113,113,0.45); color: #fca5a5; }
+    .qa-badge { font-family: var(--font-mono); font-size: 0.76rem; padding: 6px 12px; border-radius: 999px; font-weight: 600; }
+    .qa-badge.ok { background: rgba(16,185,129,0.14); color: #34d399; }
+    .qa-badge.bad { background: rgba(239,68,68,0.16); color: #fca5a5; }
+
+    .qa-metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px; }
+    .qm { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+    .qm span { display: block; font-size: 0.76rem; color: var(--muted); margin-bottom: 4px; }
+    .qm strong { font-family: var(--font-mono); font-size: 1.05rem; color: #34d399; }
+    .copy-json-btn {
+      background: rgba(59,130,246,0.16); color: #93c5fd; border: 1px solid rgba(96,165,250,0.4);
+      padding: 4px 10px; border-radius: 6px; font-family: var(--font-mono); font-size: 0.72rem; cursor: pointer;
+    }
+    .copy-json-btn:hover { background: rgba(59,130,246,0.28); color: #ffffff; }
+
+    /* Main Split: Live Product Preview + Live JSON Code */
+    .studio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; margin-bottom: 24px; }
+    .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+    .panel-label { font-family: var(--font-mono); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: #64748b; margin-bottom: 16px; display: flex; justify-content: space-between; }
+
+    /* Simulated SaaS Product UI Card */
+    .ui-mock {
+      background: #ffffff; color: #0f172a; border-radius: 14px; padding: 26px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    }
+    .ui-nav { display: flex; justify-content: space-between; align-items: center; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid #e2e8f0; font-size: 0.82rem; font-weight: 600; }
+    .ui-nav-links { display: flex; gap: 14px; color: #64748b; }
+    .ui-mock h2 { font-family: var(--font-display); font-size: 1.32rem; line-height: 1.22; margin-bottom: 10px; color: #0f172a; }
+    .ui-mock p.sub { font-size: 0.88rem; color: #475569; margin-bottom: 18px; }
+    .checkout-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 14px; margin-bottom: 14px; font-size: 0.85rem; }
+    .checkout-box strong { display: block; margin-bottom: 4px; color: #0f172a; }
+    .checkout-box span { color: #64748b; font-size: 0.82rem; }
+    .ui-btn {
+      width: 100%; background: #059669; color: #ffffff; border: none; border-radius: 9px;
+      padding: 12px 16px; font-weight: 700; font-size: 0.9rem; margin-bottom: 10px;
+    }
+    .ui-btn.broken { background: #dc2626; }
+    .ui-error { font-size: 0.8rem; color: #b91c1c; background: #fef2f2; border: 1px solid #fecaca; padding: 9px 12px; border-radius: 8px; }
+
+    /* JSON Code Panel */
+    pre.json-view {
+      background: #060911; border: 1px solid var(--line); border-radius: 12px;
+      padding: 18px; font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.65;
+      color: #cbd5e1; overflow-x: auto; white-space: pre-wrap;
+    }
+    .tok-key { color: #60a5fa; }
+    .tok-var { color: #34d399; background: rgba(16,185,129,0.14); padding: 1px 5px; border-radius: 4px; }
+    .tok-bad { color: #fca5a5; background: rgba(239,68,68,0.22); padding: 1px 5px; border-radius: 4px; text-decoration: wavy underline #ef4444; }
+
+    /* SRT Subtitle Player Preview */
+    .srt-panel { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+    .video-stage {
+      background: radial-gradient(circle at 50% 30%, #1e293b, #060911);
+      border: 1px solid var(--line); border-radius: 12px;
+      height: 168px; display: flex; flex-direction: column; justify-content: flex-end; align-items: center;
+      padding: 20px; margin-bottom: 16px; position: relative;
+    }
+    .timecode { position: absolute; top: 12px; left: 16px; font-family: var(--font-mono); font-size: 0.76rem; color: #94a3b8; }
+    .cps-meter { position: absolute; top: 12px; right: 16px; font-family: var(--font-mono); font-size: 0.74rem; padding: 4px 10px; border-radius: 999px; }
+    .subtitle-bar {
+      background: rgba(0, 0, 0, 0.82); color: #ffffff; padding: 10px 18px; border-radius: 8px;
+      font-size: 0.98rem; font-weight: 500; text-align: center; max-width: 90%;
+    }
+    .cue-row { display: flex; gap: 10px; flex-wrap: wrap; }
+    .cue-btn {
+      background: rgba(255,255,255,0.04); color: #cbd5e1; border: 1px solid var(--line);
+      padding: 7px 14px; border-radius: 8px; font-family: var(--font-mono); font-size: 0.78rem; cursor: pointer;
+    }
+    .cue-btn.active { background: var(--blue); border-color: var(--blue); color: #ffffff; }
+
+    @media (max-width: 880px) { .studio-grid, .qa-metrics { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="top">
+      <div>
+        <div class="eyebrow">Localization &amp; Proofreading Showcase</div>
+        <h1>ClearDesk — Live EN &harr; UK App, JSON &amp; Subtitle Preview</h1>
+        <p>Switch modes below to compare raw machine translation (broken code variables and awkward phrasing) against natural localized Ukrainian copy ready for production deployment.</p>
+      </div>
+      <a class="back-link" href="../index.html">&larr; Back to Portfolio Hub</a>
+    </div>
+
+    <div class="switcher-bar">
+      <div class="tabs">
+        <button class="tab-btn active" data-lang="uk">Ukrainian (Localized Pro)</button>
+        <button class="tab-btn" data-lang="en">English (Source)</button>
+        <button class="tab-btn" data-lang="raw">Raw Machine Translation (Broken)</button>
+      </div>
+      <span class="qa-badge ok" id="qaBadge">QA PASS · 100% Keys &amp; Variables Intact</span>
+    </div>
+
+    <div class="qa-metrics">
+      <div class="qm"><span>JSON Key Integrity</span><strong>16 / 16 Intact</strong></div>
+      <div class="qm"><span>Code Variables Protected</span><strong>4 / 4 Safe ({{tags}})</strong></div>
+      <div class="qm"><span>SRT Subtitle Reading Speed</span><strong>&le; 20 chars/sec</strong></div>
+      <div class="qm"><span>Tone &amp; Native Proofread</span><strong>0 Literal Calques</strong></div>
+    </div>
+
+    <div class="studio-grid">
+      <div class="panel">
+        <div class="panel-label"><span>Live SaaS Checkout UI Preview</span><span id="uiLangTag">uk.json</span></div>
+        <div class="ui-mock">
+          <div class="ui-nav">
+            <strong>ClearDesk</strong>
+            <div class="ui-nav-links"><span id="uNav1"></span><span id="uNav2"></span><span id="uNav3"></span></div>
+          </div>
+          <h2 id="uHeadline"></h2>
+          <p class="sub" id="uSub"></p>
+          <div class="checkout-box">
+            <strong id="uPlan"></strong>
+            <span id="uSeats"></span>
+          </div>
+          <button class="ui-btn" id="uPayBtn"></button>
+          <div class="ui-error" id="uError"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-label"><span>Production JSON File Integrity</span><button class="copy-json-btn" id="copyJsonBtn" type="button">Copy Active JSON</button></div>
+        <pre class="json-view" id="jsonPreview"></pre>
+      </div>
+    </div>
+
+    <div class="srt-panel">
+      <div class="panel-label"><span>SRT Video Subtitle Pacing Preview (subtitles_uk.srt)</span><span>Target &le; 20 chars/sec</span></div>
+      <div class="video-stage">
+        <span class="timecode" id="srtTime">00:00:00,500 --> 00:00:03,800</span>
+        <span class="cps-meter ok" id="srtCps">19.1 chars/sec · Optimal</span>
+        <div class="subtitle-bar" id="srtText"></div>
+      </div>
+      <div class="cue-row">
+        <button class="cue-btn active" data-cue="0">Cue #1 (00:00.5)</button>
+        <button class="cue-btn" data-cue="1">Cue #2 (00:04.1)</button>
+        <button class="cue-btn" data-cue="2">Cue #3 (00:08.2)</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PACKS = {
+      uk: {
+        file: "uk.json",
+        ok: true,
+        badge: "QA PASS · 100% Keys & Variables Intact",
+        nav: ["Продукт", "Тарифи", "Увійти"],
+        headline: "Досить збирати погодження клієнтів у п'яти різних месенджерах.",
+        sub: "Усі версії файлів, коментарі та фінальні затвердження в одному зручному посиланні.",
+        plan: "Обраний тариф: Pro Team",
+        seats: "Включає до 10 активних учасників команди.",
+        pay: "Оплатити безпечно — $29",
+        error: "Не вдалося провести платіж. Перевірте термін дії картки або спробуйте іншу.",
+        jsonHtml: `{
+  <span class="tok-key">"hero"</span>: {
+    <span class="tok-key">"headline"</span>: "Досить збирати погодження клієнтів у п'яти різних месенджерах.",
+    <span class="tok-key">"trust_note"</span>: "Картка не потрібна. Скасування у два кліки."
+  },
+  <span class="tok-key">"checkout"</span>: {
+    <span class="tok-key">"plan_label"</span>: "Обраний тариф: <span class="tok-var">{{planName}}</span>",
+    <span class="tok-key">"seats_notice"</span>: "Включає до <span class="tok-var">{{count}}</span> активних учасників команди.",
+    <span class="tok-key">"pay_cta"</span>: "Оплатити безпечно — <span class="tok-var">{{amount}}</span>"
+  },
+  <span class="tok-key">"email"</span>: {
+    <span class="tok-key">"subject"</span>: "Вітаємо у ClearDesk, <span class="tok-var">{firstName}</span>"
+  }
+}`,
+        cues: [
+          { t: "00:00:00,500 --> 00:00:03,800", dur: 3.3, text: "Найчастіше проєкти затримуються через правки, загублені в пошті." },
+          { t: "00:00:04,100 --> 00:00:07,900", dur: 3.8, text: "У ClearDesk ви надсилаєте одне посилання й швидко отримуєте погодження." },
+          { t: "00:00:08,200 --> 00:00:11,600", dur: 3.4, text: "Усі версії зберігаються автоматично — без плутанини й зайвих питань." }
+        ]
+      },
+      en: {
+        file: "en.json",
+        ok: true,
+        badge: "SOURCE · English Master Locale",
+        nav: ["Product", "Pricing", "Sign in"],
+        headline: "Stop chasing client approvals across five chat apps.",
+        sub: "Keep every file version, comment, and sign-off in one clean client link.",
+        plan: "Selected plan: Pro Team",
+        seats: "Includes up to 10 active team members.",
+        pay: "Complete secure payment — $29",
+        error: "We could not authorize your card. Please check the expiry date or try another card.",
+        jsonHtml: `{
+  <span class="tok-key">"hero"</span>: {
+    <span class="tok-key">"headline"</span>: "Stop chasing client approvals across five chat apps.",
+    <span class="tok-key">"trust_note"</span>: "No credit card required. Cancel in two clicks."
+  },
+  <span class="tok-key">"checkout"</span>: {
+    <span class="tok-key">"plan_label"</span>: "Selected plan: <span class="tok-var">{{planName}}</span>",
+    <span class="tok-key">"seats_notice"</span>: "Includes up to <span class="tok-var">{{count}}</span> active team members.",
+    <span class="tok-key">"pay_cta"</span>: "Complete secure payment — <span class="tok-var">{{amount}}</span>"
+  },
+  <span class="tok-key">"email"</span>: {
+    <span class="tok-key">"subject"</span>: "Welcome to ClearDesk, <span class="tok-var">{firstName}</span>"
+  }
+}`,
+        cues: [
+          { t: "00:00:00,500 --> 00:00:03,800", dur: 3.3, text: "Most client delays happen when feedback gets buried in email threads." },
+          { t: "00:00:04,100 --> 00:00:07,900", dur: 3.8, text: "With ClearDesk, you drop your final draft in one link and get sign-off fast." },
+          { t: "00:00:08,200 --> 00:00:11,600", dur: 3.4, text: "Every revision stays tracked automatically, with zero guesswork." }
+        ]
+      },
+      raw: {
+        file: "broken_machine_uk.json",
+        ok: false,
+        badge: "QA FAIL · Broken Code Tags & Robotic Copy",
+        nav: ["Виріб", "Ціноутворення", "Підписати в"],
+        headline: "Припиніть переслідувати схвалення клієнтів через п'ять додатків для чату.",
+        sub: "Тримайте кожну версію файлу, коментар та підпис-офф в одному чистому клієнтському посиланні.",
+        plan: "Вибраний план: {{назваПлану}}  [RENDER ERROR]",
+        seats: "Включає до {{кількість}} активних членів команди.",
+        pay: "Завершити безпечну оплату — {{сума}}",
+        error: "Ми не змогли авторизувати вашу карту. Будь ласка перевірте дату закінчення терміну дії.",
+        jsonHtml: `{
+  <span class="tok-key">"hero"</span>: {
+    <span class="tok-key">"headline"</span>: "Припиніть переслідувати схвалення клієнтів...",
+    <span class="tok-key">"trust_note"</span>: "Немає кредитної картки вимагається."
+  },
+  <span class="tok-key">"checkout"</span>: {
+    <span class="tok-key">"plan_label"</span>: "Вибраний план: <span class="tok-bad">{{назваПлану}}</span>",
+    <span class="tok-key">"seats_notice"</span>: "Включає до <span class="tok-bad">{{кількість}}</span> активних членів...",
+    <span class="tok-key">"pay_cta"</span>: "Завершити оплату — <span class="tok-bad">{{сума}}</span>"
+  }
+}`,
+        cues: [
+          { t: "00:00:00,500 --> 00:00:03,800", dur: 3.3, text: "Більшість затримок клієнтів відбувається тоді, коли зворотній зв'язок ховається в нитках електронної пошти." },
+          { t: "00:00:04,100 --> 00:00:07,900", dur: 3.8, text: "З ClearDesk ви кидаєте свій фінальний чорновик в одне посилання і отримуєте підпис-офф дуже швидко." },
+          { t: "00:00:08,200 --> 00:00:11,600", dur: 3.4, text: "Кожна ревізія залишається відстеженою автоматично, з нульовою роботою вгадування для вас." }
+        ]
+      }
+    };
+
+    let currentLang = "uk";
+    let currentCue = 0;
+
+    function render() {
+      const p = PACKS[currentLang];
+      const badge = document.getElementById("qaBadge");
+      badge.textContent = p.badge;
+      badge.className = "qa-badge " + (p.ok ? "ok" : "bad");
+
+      document.getElementById("uiLangTag").textContent = p.file;
+      document.getElementById("uNav1").textContent = p.nav[0];
+      document.getElementById("uNav2").textContent = p.nav[1];
+      document.getElementById("uNav3").textContent = p.nav[2];
+      document.getElementById("uHeadline").textContent = p.headline;
+      document.getElementById("uSub").textContent = p.sub;
+      document.getElementById("uPlan").textContent = p.plan;
+      document.getElementById("uSeats").textContent = p.seats;
+      const btn = document.getElementById("uPayBtn");
+      btn.textContent = p.pay;
+      btn.className = "ui-btn" + (p.ok ? "" : " broken");
+      document.getElementById("uError").textContent = p.error;
+      document.getElementById("jsonPreview").innerHTML = p.jsonHtml;
+
+      const cue = p.cues[currentCue];
+      document.getElementById("srtTime").textContent = cue.t;
+      document.getElementById("srtText").textContent = cue.text;
+      const cps = (cue.text.length / cue.dur).toFixed(1);
+      const meter = document.getElementById("srtCps");
+      const tooFast = Number(cps) > 22;
+      meter.textContent = `${cps} chars/sec · ${tooFast ? "Too Dense (Hard to Read)" : "Optimal Pacing"}`;
+      meter.className = "cps-meter " + (tooFast ? "qa-badge bad" : "qa-badge ok");
+    }
+
+    document.querySelectorAll(".tab-btn").forEach(b => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        currentLang = b.dataset.lang;
+        document.getElementById("copyJsonBtn").addEventListener("click", (e) => {
+      const cleanText = document.getElementById("jsonPreview").textContent;
+      navigator.clipboard?.writeText(cleanText);
+      e.target.textContent = "Copied!";
+      setTimeout(() => { e.target.textContent = "Copy Active JSON"; }, 1400);
+    });
+    render();
+      });
+    });
+    document.querySelectorAll(".cue-btn").forEach(b => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".cue-btn").forEach(x => x.classList.remove("active"));
+        b.classList.add("active");
+        currentCue = Number(b.dataset.cue);
+        document.getElementById("copyJsonBtn").addEventListener("click", (e) => {
+      const cleanText = document.getElementById("jsonPreview").textContent;
+      navigator.clipboard?.writeText(cleanText);
+      e.target.textContent = "Copied!";
+      setTimeout(() => { e.target.textContent = "Copy Active JSON"; }, 1400);
+    });
+    render();
+      });
+    });
+    document.getElementById("copyJsonBtn").addEventListener("click", (e) => {
+      const cleanText = document.getElementById("jsonPreview").textContent;
+      navigator.clipboard?.writeText(cleanText);
+      e.target.textContent = "Copied!";
+      setTimeout(() => { e.target.textContent = "Copy Active JSON"; }, 1400);
+    });
+    render();
+  </script>
+</body>
+</html>

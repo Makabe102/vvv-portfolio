@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vasil (VVV) — Selected Client Solutions &amp; Interactive Case Studies</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #060911;
+      --surface: #0d1424;
+      --surface-2: #121c31;
+      --line: rgba(148, 163, 184, 0.16);
+      --ink: #f8fafc;
+      --muted: #94a3b8;
+      --blue: #2563eb;
+      --sky: #38bdf8;
+      --green: #10b981;
+      --font-display: "Plus Jakarta Sans", -apple-system, sans-serif;
+      --font-sans: "Inter", -apple-system, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font-sans);
+      background:
+        radial-gradient(900px 460px at 82% -5%, rgba(37, 99, 235, 0.2), transparent 60%),
+        radial-gradient(600px 360px at 10% 40%, rgba(16, 185, 129, 0.08), transparent 60%),
+        var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1140px; margin: 0 auto; padding: 40px 28px 76px; }
+
+    /* Header */
+    header {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;
+      padding-bottom: 28px; margin-bottom: 40px; border-bottom: 1px solid var(--line);
+    }
+    .id-row { display: flex; align-items: center; gap: 14px; }
+    .avatar { width: 48px; height: 48px; border-radius: 12px; border: 1px solid var(--line); object-fit: cover; }
+    .id-row h1 { font-family: var(--font-display); font-size: 1.3rem; font-weight: 800; letter-spacing: -0.02em; }
+    .id-row span { font-size: 0.87rem; color: var(--muted); }
+    .header-right { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .avail {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-family: var(--font-mono); font-size: 0.75rem; color: #6ee7b7;
+      background: rgba(16,185,129,0.12); border: 1px solid rgba(52,211,153,0.3);
+      padding: 7px 14px; border-radius: 999px;
+    }
+    .avail i { width: 7px; height: 7px; border-radius: 50%; background: #34d399; display: inline-block; }
+
+    /* Hero (StoryBrand + Pre-Suasion + Loss Aversion) */
+    .intro { max-width: 760px; margin-bottom: 28px; }
+    .intro h2 {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 3.8vw, 2.95rem);
+      font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 14px;
+    }
+    .intro h2 span { color: var(--sky); }
+    .intro p { color: var(--muted); font-size: 1.03rem; max-width: 650px; }
+
+    /* Risk-Reversal Trust Bar */
+    .trust-bar {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;
+      margin-bottom: 30px;
+    }
+    .trust-pill {
+      background: rgba(255,255,255,0.03); border: 1px solid var(--line); border-radius: 12px;
+      padding: 13px 16px;
+    }
+    .trust-pill strong { display: block; font-size: 0.88rem; color: #ffffff; margin-bottom: 2px; }
+    .trust-pill span { font-size: 0.78rem; color: var(--muted); }
+
+    /* Interactive Niche Filter Tabs (System 1 Instant Relevance) */
+    .filter-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 26px; }
+    .f-btn {
+      background: rgba(255,255,255,0.04); color: #cbd5e1; border: 1px solid var(--line);
+      padding: 9px 16px; border-radius: 9px; font-family: var(--font-sans); font-size: 0.85rem; font-weight: 600;
+      cursor: pointer; transition: all 0.15s ease;
+    }
+    .f-btn:hover { background: rgba(255,255,255,0.09); color: #ffffff; }
+    .f-btn.active { background: var(--blue); border-color: var(--blue); color: #ffffff; }
+
+    /* Case Study Grid */
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-bottom: 52px; }
+    .case {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 18px;
+      overflow: hidden; display: flex; flex-direction: column; text-decoration: none; color: inherit;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .case.hidden { display: none; }
+    .case:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56,189,248,0.45);
+      box-shadow: 0 24px 55px rgba(0,0,0,0.48);
+    }
+    .thumb { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 1px solid var(--line); display: block; }
+    .case-body { padding: 24px; flex: 1; display: flex; flex-direction: column; justify-content: space-between; }
+    .meta-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .tag { font-family: var(--font-mono); font-size: 0.72rem; color: var(--sky); background: rgba(56,189,248,0.1); padding: 4px 9px; border-radius: 6px; }
+    .impact-pill { font-family: var(--font-mono); font-size: 0.72rem; color: #6ee7b7; background: rgba(16,185,129,0.13); padding: 4px 9px; border-radius: 6px; font-weight: 600; }
+    .case h3 { font-family: var(--font-display); font-size: 1.22rem; font-weight: 700; margin-bottom: 8px; }
+    .case p { font-size: 0.9rem; color: var(--muted); margin-bottom: 18px; }
+    .case-foot { display: flex; justify-content: space-between; align-items: center; padding-top: 14px; border-top: 1px solid var(--line); font-size: 0.85rem; }
+    .deliverable-note { font-family: var(--font-mono); font-size: 0.74rem; color: #64748b; }
+    .open-cta { font-weight: 600; color: #60a5fa; }
+
+    /* 3-Step Zero-Friction Process Strip (StoryBrand + Flow + Tiny Habits) */
+    .process {
+      background: var(--surface); border: 1px solid var(--line); border-radius: 18px; padding: 30px;
+    }
+    .process-head { margin-bottom: 22px; }
+    .process-head h3 { font-family: var(--font-display); font-size: 1.35rem; margin-bottom: 4px; }
+    .process-head p { font-size: 0.9rem; color: var(--muted); }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .step { background: rgba(255,255,255,0.03); border: 1px solid var(--line); border-radius: 12px; padding: 18px; }
+    .step-num { font-family: var(--font-mono); font-size: 0.74rem; color: var(--sky); display: block; margin-bottom: 6px; }
+    .step strong { display: block; font-size: 0.96rem; margin-bottom: 5px; }
+    .step p { font-size: 0.85rem; color: var(--muted); }
+
+    @media (max-width: 860px) {
+      .grid, .trust-bar, .steps { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="id-row">
+        <img class="avatar" src="vvv_monogram_avatar.jpg" alt="VVV" />
+        <div>
+          <h1>Vasil (VVV)</h1>
+          <span>Web, Automation, Excel, Minimalist Logos &amp; EN/UK Localization</span>
+        </div>
+      </div>
+      <div class="header-right">
+        <span class="avail"><i></i>AVAILABLE FOR NEW PROJECTS</span>
+      </div>
+    </header>
+
+    <div class="intro">
+      <h2>Skip the guesswork. <span>Inspect live working results</span> before hiring.</h2>
+      <p>Every project below is a real interactive deliverable built to solve a specific business bottleneck, not a static mockup. Filter by what you need and test any file yourself.</p>
+    </div>
+
+    <div class="trust-bar">
+      <div class="trust-pill"><strong>Zero Broken Originals</strong><span>Backup tab or copy kept untouched</span></div>
+      <div class="trust-pill"><strong>Double-Checked Delivery</strong><span>Verified across desktop, mobile &amp; formulas</span></div>
+      <div class="trust-pill"><strong>Clear Written Scope</strong><span>Fixed price &amp; exact deliverables upfront</span></div>
+      <div class="trust-pill"><strong>Direct Communication</strong><span>Short updates, no unnecessary back-and-forth</span></div>
+    </div>
+
+    <div class="filter-row" role="tablist" aria-label="Filter case studies by category">
+      <button class="f-btn active" data-cat="all">All 4 Case Studies</button>
+      <button class="f-btn" data-cat="web">Web &amp; Conversion</button>
+      <button class="f-btn" data-cat="data">Excel &amp; Automation</button>
+      <button class="f-btn" data-cat="brand">Logos &amp; Brand</button>
+      <button class="f-btn" data-cat="loc">EN &harr; UK Localization</button>
+    </div>
+
+    <div class="grid">
+      <a class="case" data-cat="web" href="01-conversion-landing-page/index.html">
+        <img class="thumb" src="01_conversion_website_before_after.png" alt="SOLARIS Editorial Bento Case Study" />
+        <div class="case-body">
+          <div>
+            <div class="meta-top"><span class="tag">WEB &amp; CONVERSION</span><span class="impact-pill">Editorial Bento + Live ROI</span></div>
+            <h3>SOLARIS Editorial Website + Break-Even Model</h3>
+            <p>Warm alabaster editorial typography paired with an obsidian Bento calculator, bespoke sun-horizon SVG mark, interactive 10-year break-even bar chart, and Schema.org SEO.</p>
+          </div>
+          <div class="case-foot"><span class="deliverable-note">index.html · Pure HTML/CSS/JS</span><span class="open-cta">Test Live Website &rarr;</span></div>
+        </div>
+      </a>
+
+      <a class="case" data-cat="data" href="02-excel-data-repair-dashboard/dashboard_preview.html">
+        <img class="thumb" src="02_excel_kpi_before_after.jpg" alt="Excel KPI Workbench Case Study" />
+        <div class="case-body">
+          <div>
+            <div class="meta-top"><span class="tag">EXCEL &amp; AUTOMATION</span><span class="impact-pill">#VALUE! &amp; Dupes &rarr; 0 Errors</span></div>
+            <h3>Excel Formula Repair &amp; Automated KPI Workbook</h3>
+            <p>Dirty CSV exports with duplicate IDs and text-formatted currency quietly break profit totals. Includes a live Before/After KPI dashboard, 1-click CSV export, a real 3-tab .xlsx file, and Google Apps Script.</p>
+          </div>
+          <div class="case-foot"><span class="deliverable-note">.xlsx + .py + .gs included</span><span class="open-cta">Open BI Workbench &rarr;</span></div>
+        </div>
+      </a>
+
+      <a class="case" data-cat="brand" href="03-minimalist-brand-identity/brand-sheet.html">
+        <img class="thumb" src="03_coffee_time_brand_identity.png" alt="COFFEE TIME Specialty Cafe Identity" />
+        <div class="case-body">
+          <div>
+            <div class="meta-top"><span class="tag">CAFE LOGO &amp; BRAND</span><span class="impact-pill">Cup + 10:10 Clock SVG Kit</span></div>
+            <h3>COFFEE TIME — Specialty Cafe Logo &amp; Identity</h3>
+            <p>Warm-minimalist roastery identity built around a negative-space espresso cup and 10:10 clock dial, with circular stamp seal, cup sleeve and 250g bag previews, and 4 vector SVGs.</p>
+          </div>
+          <div class="case-foot"><span class="deliverable-note">4 vector SVGs + Cafe Brand Portal</span><span class="open-cta">Inspect Cafe Brand Kit &rarr;</span></div>
+        </div>
+      </a>
+
+      <a class="case" data-cat="loc" href="04-website-app-localization/localization_comparison.html">
+        <img class="thumb" src="04_localization_en_uk_before_after.jpg" alt="EN-UK Localization Studio" />
+        <div class="case-body">
+          <div>
+            <div class="meta-top"><span class="tag">EN &harr; UK LOCALIZATION</span><span class="impact-pill">100% {{Tags}} &amp; SRT Intact</span></div>
+            <h3>EN-UK Website, JSON &amp; Subtitle Localization</h3>
+            <p>Literal machine translation sounds awkward and breaks code placeholders. Toggle live between broken raw output and natural Ukrainian UI copy, intact JSON variables, and properly paced SRT subtitles.</p>
+          </div>
+          <div class="case-foot"><span class="deliverable-note">en.json, uk.json &amp; .srt files</span><span class="open-cta">Open Live Switcher &rarr;</span></div>
+        </div>
+      </a>
+    </div>
+
+    <section class="process">
+      <div class="process-head">
+        <h3>Simple 3-Step Process</h3>
+        <p>Designed to remove risk and save your time from the first message.</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <span class="step-num">STEP 01</span>
+          <strong>Share Your File or URL</strong>
+          <p>Send your spreadsheet, website link, script, or brand brief. No long questionnaires required.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">STEP 02</span>
+          <strong>Quick Free Check &amp; Clear Options</strong>
+          <p>I inspect the exact cause first and give you a fixed price and timeline before touching live files.</p>
+        </div>
+        <div class="step">
+          <span class="step-num">STEP 03</span>
+          <strong>Clean, Verified Delivery</strong>
+          <p>Every formula, layout, SVG, or translation is checked twice and handed over with original backups intact.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    document.querySelectorAll(".f-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".f-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        const cat = btn.dataset.cat;
+        document.querySelectorAll(".case").forEach(card => {
+          card.classList.toggle("hidden", cat !== "all" && card.dataset.cat !== cat);
+        });
+      });
+    });
+  </script>
+</body>
+</html>

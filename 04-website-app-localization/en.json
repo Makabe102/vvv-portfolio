@@ -1,0 +1,23 @@
+{
+  "nav": {
+    "product": "Product",
+    "pricing": "Pricing",
+    "login": "Sign in",
+    "start_free": "Start 14-day free trial"
+  },
+  "hero": {
+    "headline": "Stop chasing client approvals across five chat apps.",
+    "subheadline": "Keep every file version, comment, and sign-off in one clean client link.",
+    "trust_note": "No credit card required. Cancel in two clicks."
+  },
+  "checkout": {
+    "plan_label": "Selected plan: {{planName}}",
+    "seats_notice": "Includes up to {{count}} active team members.",
+    "pay_cta": "Complete secure payment — {{amount}}",
+    "error_card": "We could not authorize your card. Please check the expiry date or try another card."
+  },
+  "email_welcome": {
+    "subject": "Welcome to ClearDesk, {firstName}",
+    "body": "Your workspace is ready. Share your first review link in under 60 seconds."
+  }
+}

@@ -1,0 +1,11 @@
+1
+00:00:00,500 --> 00:00:03,800
+Most client delays happen when feedback gets buried in email threads.
+
+2
+00:00:04,100 --> 00:00:07,900
+With ClearDesk, you drop your final draft in one link and get sign-off fast.
+
+3
+00:00:08,200 --> 00:00:11,600
+Every revision stays tracked automatically, with zero guesswork.

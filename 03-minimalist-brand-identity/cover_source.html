@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 1600px; height: 900px; overflow: hidden;
+      font-family: "Plus Jakarta Sans", -apple-system, sans-serif;
+      background: #140F0C; color: #F4EFE6; padding: 36px;
+      display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 28px;
+    }
+    /* Left: Full-bleed Moody Specialty Coffee Hero Card */
+    .left-hero {
+      position: relative; border-radius: 24px; overflow: hidden;
+      border: 1.5px solid rgba(244,239,230,0.18);
+      display: flex; flex-direction: column; justify-content: space-between;
+      padding: 30px 34px;
+    }
+    .left-bg { position: absolute; inset: 0; background: url("assets/barista_cups.jpg") center center / cover no-repeat; }
+    .left-scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(20,15,12,0.52) 0%, rgba(20,15,12,0.22) 40%, rgba(20,15,12,0.92) 100%);
+    }
+    .hero-top, .hero-bot { position: relative; z-index: 2; }
+    .hero-top { display: flex; justify-content: space-between; align-items: center; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 14px; letter-spacing: 0.22em; color: #F4EFE6; }
+    .tag { font-family: "JetBrains Mono", monospace; font-size: 11px; color: #F3C3AC; background: rgba(20,15,12,0.62); border: 1px solid rgba(229,132,91,0.38); padding: 5px 12px; border-radius: 999px; }
+    .hero-bot h1 { font-family: "Instrument Serif", Georgia, serif; font-size: 62px; font-weight: 400; line-height: 0.98; color: #FFFFFF; margin-bottom: 14px; }
+    .hero-bot h1 em { font-style: italic; color: #E5845B; }
+    .hero-bot p { font-size: 15px; color: rgba(244,239,230,0.85); max-width: 520px; line-height: 1.5; }
+
+    /* Right: 4 Crisp Vector Marks + Palette System */
+    .right-col { display: grid; grid-template-rows: 1fr 1fr auto; gap: 20px; }
+    .mark-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .m-card {
+      border-radius: 22px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; align-items: center;
+      border: 1px solid rgba(244,239,230,0.14);
+    }
+    .m-card.cream { background: #F4EFE6; color: #1B1410; }
+    .m-card.espresso { background: #1E1612; }
+    .m-card.forest { background: #264638; }
+    .m-lbl { font-family: "JetBrains Mono", monospace; font-size: 11px; letter-spacing: 0.08em; opacity: 0.72; align-self: flex-start; }
+
+    .word-card {
+      background: #1E1612; border: 1px solid rgba(244,239,230,0.14); border-radius: 22px;
+      padding: 20px 24px; display: flex; align-items: center; justify-content: center;
+    }
+    .swatches { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .sw { background: #1E1612; border: 1px solid rgba(244,239,230,0.14); border-radius: 14px; overflow: hidden; }
+    .sw-c { height: 48px; }
+    .sw-t { padding: 8px 10px; font-family: "JetBrains Mono", monospace; font-size: 11px; color: #F4EFE6; }
+  </style>
+</head>
+<body>
+  <div class="left-hero">
+    <div class="left-bg"></div>
+    <div class="left-scrim"></div>
+    <div class="hero-top">
+      <div class="brand"><img src="coffeetime-cup-icon-terracotta.svg" width="28" height="28" alt=""/>COFFEE TIME</div>
+      <span class="tag">SPECIALTY CAFE BRAND SYSTEM</span>
+    </div>
+    <div class="hero-bot">
+      <h1>Crafted for the quiet ritual of <em>specialty</em> coffee.</h1>
+      <p>Negative-space espresso cup + 10:10 clock dial delivered as 4 scalable vector SVGs for takeaway cups, bean bags, and modern storefronts.</p>
+    </div>
+  </div>
+
+  <div class="right-col">
+    <div class="mark-row">
+      <div class="m-card cream">
+        <span class="m-lbl">01 · ROASTERY SEAL</span>
+        <img src="coffeetime-seal-badge.svg" width="210" height="210" alt="Seal"/>
+      </div>
+      <div class="m-card forest">
+        <span class="m-lbl">02 · LID STICKER &amp; AVATAR</span>
+        <img src="coffeetime-cup-icon-terracotta.svg" width="210" height="210" alt="Sticker"/>
+      </div>
+    </div>
+
+    <div class="word-card">
+      <img src="coffeetime-wordmark-cream.svg" width="100%" style="max-width:560px;" alt="Wordmark"/>
+    </div>
+
+    <div class="swatches">
+      <div class="sw"><div class="sw-c" style="background:#1B1410"></div><div class="sw-t">#1B1410</div></div>
+      <div class="sw"><div class="sw-c" style="background:#F4EFE6"></div><div class="sw-t">#F4EFE6</div></div>
+      <div class="sw"><div class="sw-c" style="background:#C8643B"></div><div class="sw-t">#C8643B</div></div>
+      <div class="sw"><div class="sw-c" style="background:#264638"></div><div class="sw-t">#264638</div></div>
+    </div>
+  </div>
+</body>
+</html>

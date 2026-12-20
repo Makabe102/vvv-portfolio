@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="400" height="400" role="img" aria-label="COFFEE TIME Espresso Monogram">
+  <rect width="400" height="400" rx="56" fill="#1B1410"/>
+  <!-- Outer subtle precision clock ring with 12-3-6-9 ticks -->
+  <circle cx="200" cy="200" r="144" fill="none" stroke="#F4EFE6" stroke-width="2" opacity="0.22"/>
+  <g stroke="#C8643B" stroke-width="3.5" stroke-linecap="round">
+    <line x1="200" y1="56" x2="200" y2="70"/>
+    <line x1="344" y1="200" x2="330" y2="200"/>
+    <line x1="200" y1="344" x2="200" y2="330"/>
+    <line x1="56" y1="200" x2="70" y2="200"/>
+  </g>
+  <!-- Elegant minimalist steam curls rising above the cup -->
+  <path d="M174 140 C166 120, 184 108, 176 88" fill="none" stroke="#C8643B" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M204 134 C196 112, 214 98, 206 76" fill="none" stroke="#C8643B" stroke-width="6.5" stroke-linecap="round"/>
+  <!-- Architectural Espresso Cup Silhouette -->
+  <path d="M122 162 H260 V222 C260 264, 229 294, 191 294 C153 294, 122 264, 122 222 Z" fill="#F4EFE6"/>
+  <!-- Cup Handle -->
+  <path d="M258 178 H282 C300 178, 312 191, 312 208 C312 225, 300 238, 282 238 H256" fill="none" stroke="#F4EFE6" stroke-width="14" stroke-linecap="round"/>
+  <!-- Negative-Space Minimalist Clock Dial (10:10) Carved Inside Cup -->
+  <circle cx="191" cy="222" r="42" fill="none" stroke="#1B1410" stroke-width="5.5"/>
+  <line x1="191" y1="222" x2="170" y2="205" stroke="#1B1410" stroke-width="6" stroke-linecap="round"/>
+  <line x1="191" y1="222" x2="215" y2="202" stroke="#C8643B" stroke-width="5.5" stroke-linecap="round"/>
+  <circle cx="191" cy="222" r="5" fill="#1B1410"/>
+  <!-- Refined Saucer Line -->
+  <line x1="118" y1="312" x2="266" y2="312" stroke="#F4EFE6" stroke-width="7" stroke-linecap="round" opacity="0.9"/>
+</svg>

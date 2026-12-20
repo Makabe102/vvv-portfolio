@@ -1,0 +1,12 @@
+order_id,date,client,channel,revenue,expenses,status
+ORD-101,2026/01/05,"  Apex Retail ",Shopify,"$1,420.50","$610.00",Paid
+ORD-101,2026/01/05,"Apex Retail",Shopify,"$1,420.50","$610.00",Paid
+ORD-102,12-01-2026,Northline Studio,Direct," 2,850 ","$940.25",paid
+ORD-103,2026-01-19,BluePeak Co,Stripe,"$1,980.00","$720.00",Paid
+ORD-104,2026/02/03,Verda Goods,Shopify,"$3,240.00","$1,190.50",PAID
+ORD-105,02/14/2026," Harbor Labs",Direct,"$2,610.75","$880.00",Paid
+ORD-106,2026-02-22,Apex Retail,Stripe,"$1,750.00","$640.00",Refunded
+ORD-107,2026/03/04,Northline Studio,Direct,"$4,120.00","$1,380.00",Paid
+ORD-108,2026-03-11,Verda Goods,Shopify,"$2,940.50","$1,020.00",Paid
+ORD-109,18-03-2026,Harbor Labs,Stripe,"$3,580.00","$1,140.00",Paid
+ORD-109,18-03-2026,Harbor Labs,Stripe,"$3,580.00","$1,140.00",Paid

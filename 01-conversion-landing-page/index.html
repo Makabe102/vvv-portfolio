@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOLARIS — Quiet Power for Modern Architecture</title>
+  <meta name="description" content="Architectural all-black solar roofs and silent LFP home batteries installed in one day at a fixed written price." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HomeAndConstructionBusiness",
+    "name": "SOLARIS Architectural Energy",
+    "description": "Fixed-price architectural solar arrays and LFP battery storage for modern European homes.",
+    "priceRange": "€6,400 - €14,900",
+    "areaServed": "European Union"
+  }
+  </script>
+  <style>
+    :root {
+      --obsidian: #0B0D11;
+      --obsidian-2: #12161E;
+      --stone: #F4F2EC;
+      --paper: #FFFFFF;
+      --ink: #111315;
+      --muted: #60656C;
+      --line: rgba(17, 19, 21, 0.1);
+      --dark-line: rgba(255, 255, 255, 0.14);
+      --amber: #F59E0B;
+      --emerald: #34D399;
+      --font-serif: "Instrument Serif", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--stone);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    .container { max-width: 1220px; margin: 0 auto; padding: 0 32px; }
+    a:focus-visible, button:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+
+    /* Transparent Glass Overlay Header */
+    header {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 60;
+      transition: background 0.25s ease, border-color 0.25s ease, backdrop-filter 0.25s ease;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      background: linear-gradient(180deg, rgba(11, 13, 17, 0.55) 0%, rgba(11, 13, 17, 0) 100%);
+    }
+    header.scrolled {
+      background: rgba(11, 13, 17, 0.84);
+      backdrop-filter: blur(18px);
+      border-bottom-color: rgba(255, 255, 255, 0.12);
+    }
+    .nav {
+      height: 76px;
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+    }
+    .brand {
+      display: inline-flex; align-items: center; gap: 12px;
+      text-decoration: none; color: #FFFFFF;
+      font-weight: 700; font-size: 0.95rem; letter-spacing: 0.24em;
+    }
+    .nav-links { display: flex; align-items: center; gap: 32px; }
+    .nav-links a:not(.btn) {
+      text-decoration: none; color: rgba(255, 255, 255, 0.82);
+      font-size: 0.88rem; font-weight: 500; transition: color 0.16s ease;
+    }
+    .nav-links a:not(.btn):hover { color: #FFFFFF; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+      padding: 13px 24px; border-radius: 999px; font-weight: 600; font-size: 0.9rem;
+      text-decoration: none; border: 1px solid transparent; cursor: pointer;
+      transition: transform 0.18s ease, background 0.18s ease, border-color 0.18s ease;
+    }
+    .btn-white, .nav-links a.btn-white { background: #FFFFFF; color: #0B0D11; }
+    .btn-white:hover, .nav-links a.btn-white:hover { background: #F4F2EC; color: #0B0D11; transform: translateY(-1px); }
+    .btn-glass {
+      background: rgba(255, 255, 255, 0.12); color: #FFFFFF;
+      border-color: rgba(255, 255, 255, 0.28); backdrop-filter: blur(10px);
+    }
+    .btn-glass:hover { background: rgba(255, 255, 255, 0.2); transform: translateY(-1px); }
+    .btn-dark { background: var(--obsidian); color: #FFFFFF; }
+    .btn-dark:hover { background: #1F2530; transform: translateY(-1px); }
+    .btn-amber { background: linear-gradient(180deg, #FBBF24 0%, #D97706 100%); color: #0B0D11; font-weight: 700; }
+    .btn-amber:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .btn-outline { background: transparent; color: var(--ink); border-color: rgba(17,19,21,0.22); }
+    .btn-outline:hover { background: #FFFFFF; border-color: var(--ink); }
+    .menu-toggle {
+      display: none; background: rgba(255,255,255,0.14); color: #fff;
+      border: 1px solid rgba(255,255,255,0.25); padding: 8px 16px; border-radius: 999px; font-weight: 600; cursor: pointer;
+    }
+
+    /* 100vh Full-Bleed Cinematic Architectural Hero */
+    .hero {
+      position: relative;
+      min-height: 94vh;
+      display: flex; align-items: flex-end;
+      padding: 130px 0 64px;
+      background: var(--obsidian);
+      overflow: hidden;
+    }
+    .hero-media {
+      position: absolute; inset: 0;
+      background: url("assets/hero_architecture.jpg") center center / cover no-repeat;
+      transform: scale(1.02);
+    }
+    .hero-scrim {
+      position: absolute; inset: 0;
+      background:
+        linear-gradient(180deg, rgba(11,13,17,0.45) 0%, rgba(11,13,17,0.12) 38%, rgba(11,13,17,0.72) 76%, rgba(11,13,17,0.94) 100%),
+        linear-gradient(90deg, rgba(11,13,17,0.76) 0%, rgba(11,13,17,0.25) 58%, rgba(11,13,17,0.08) 100%);
+    }
+    .hero-inner {
+      position: relative; z-index: 2; width: 100%;
+      display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 40px; align-items: flex-end;
+    }
+    .hero-kicker {
+      display: inline-flex; align-items: center; gap: 10px;
+      font-family: var(--font-mono); font-size: 0.75rem; letter-spacing: 0.1em; text-transform: uppercase;
+      color: #FDE68A; background: rgba(11, 13, 17, 0.55); border: 1px solid rgba(253, 230, 138, 0.28);
+      backdrop-filter: blur(12px); padding: 7px 15px; border-radius: 999px; margin-bottom: 22px;
+    }
+    .hero-kicker i { width: 7px; height: 7px; border-radius: 50%; background: var(--emerald); display: inline-block; box-shadow: 0 0 10px var(--emerald); }
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(3.3rem, 6.2vw, 5.5rem);
+      font-weight: 400; line-height: 0.96; letter-spacing: -0.025em;
+      color: #FFFFFF; margin-bottom: 22px;
+    }
+    .hero h1 em { font-style: italic; color: #FBBF24; }
+    .hero-sub {
+      font-size: 1.08rem; color: rgba(244, 242, 236, 0.84);
+      max-width: 540px; margin-bottom: 30px;
+    }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* Frosted Architectural Telemetry Strip in Hero Bottom-Right */
+    .hero-glass-panel {
+      background: rgba(11, 13, 17, 0.58);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 22px;
+      padding: 24px 26px;
+      color: #FFFFFF;
+    }
+    .glass-top {
+      display: flex; justify-content: space-between; align-items: center;
+      font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; color: #94A3B8;
+      padding-bottom: 14px; margin-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .glass-top strong { color: var(--emerald); }
+    .glass-metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .glass-metrics strong { display: block; font-size: 1.45rem; font-weight: 800; letter-spacing: -0.02em; color: #FFFFFF; }
+    .glass-metrics span { font-size: 0.76rem; color: #CBD5E1; }
+
+    /* Editorial Photography Bento Gallery */
+    section.gallery-section { padding: 96px 0; }
+    .sec-head { max-width: 680px; margin-bottom: 44px; }
+    .sec-kicker { font-family: var(--font-mono); font-size: 0.75rem; color: #B45309; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px; }
+    .sec-head h2 {
+      font-family: var(--font-serif); font-size: clamp(2.3rem, 4.2vw, 3.5rem);
+      font-weight: 400; line-height: 1.02; letter-spacing: -0.02em; margin-bottom: 12px;
+    }
+    .sec-head p { color: var(--muted); font-size: 1.02rem; }
+
+    .bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 20px; }
+    .photo-card {
+      position: relative; border-radius: 24px; overflow: hidden; min-height: 410px;
+      display: flex; align-items: flex-end; background: var(--obsidian);
+      border: 1px solid var(--line);
+    }
+    .photo-card img {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .photo-card:hover img { transform: scale(1.045); }
+    .photo-scrim {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(11,13,17,0.06) 25%, rgba(11,13,17,0.86) 100%);
+    }
+    .photo-content { position: relative; z-index: 2; padding: 30px; color: #FFFFFF; width: 100%; }
+    .photo-tag {
+      display: inline-block; font-family: var(--font-mono); font-size: 0.7rem; letter-spacing: 0.08em;
+      text-transform: uppercase; color: #FDE68A; background: rgba(11,13,17,0.55);
+      border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(8px);
+      padding: 4px 10px; border-radius: 999px; margin-bottom: 12px;
+    }
+    .photo-content h3 { font-family: var(--font-serif); font-size: 2rem; font-weight: 400; line-height: 1.08; margin-bottom: 8px; }
+    .photo-content p { font-size: 0.92rem; color: rgba(244, 242, 236, 0.82); max-width: 460px; }
+
+    .editorial-card {
+      background: var(--paper); border: 1px solid var(--line); border-radius: 24px; padding: 34px;
+      display: flex; flex-direction: column; justify-content: space-between; min-height: 360px;
+    }
+    .editorial-quote { font-family: var(--font-serif); font-size: 1.85rem; line-height: 1.18; color: var(--ink); margin: 16px 0 24px; }
+    .editorial-meta { font-family: var(--font-mono); font-size: 0.78rem; color: var(--muted); }
+    .editorial-meta strong { color: #059669; }
+
+    .span-7 { grid-column: span 7; }
+    .span-5 { grid-column: span 5; }
+
+    /* Dedicated Full-Width Interactive Savings & Break-Even Studio */
+    section.studio-section {
+      background:
+        radial-gradient(800px 420px at 85% 10%, rgba(245, 158, 11, 0.12), transparent 60%),
+        var(--obsidian);
+      color: #F4F2EC;
+      padding: 96px 0;
+    }
+    .studio-section .sec-kicker { color: #FBBF24; }
+    .studio-section .sec-head h2 { color: #FFFFFF; }
+    .studio-section .sec-head p { color: #94A3B8; }
+
+    .studio-grid {
+      display: grid; grid-template-columns: 0.85fr 1.15fr; gap: 28px; align-items: stretch;
+    }
+    .studio-card {
+      background: var(--obsidian-2); border: 1px solid var(--dark-line); border-radius: 24px; padding: 32px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .slider-group { margin-bottom: 22px; }
+    .slider-head { display: flex; justify-content: space-between; font-size: 0.9rem; color: #CBD5E1; margin-bottom: 10px; }
+    .slider-head strong { font-family: var(--font-mono); font-size: 1rem; color: #FFFFFF; }
+    input[type="range"] { width: 100%; height: 6px; accent-color: #F59E0B; cursor: pointer; }
+    .battery-toggle {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 14px 16px; background: rgba(255,255,255,0.04); border: 1px solid var(--dark-line);
+      border-radius: 14px; margin-bottom: 24px; cursor: pointer; font-size: 0.92rem; color: #E2E8F0;
+    }
+    .battery-toggle input { width: 18px; height: 18px; accent-color: #10B981; cursor: pointer; }
+    .kpi-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+      background: rgba(6, 8, 12, 0.72); border: 1px solid var(--dark-line);
+      border-radius: 16px; padding: 18px; margin-bottom: 20px;
+    }
+    .kpi-cell small { display: block; font-size: 0.75rem; color: #94A3B8; margin-bottom: 4px; }
+    .kpi-cell strong { font-family: var(--font-mono); font-size: 1.45rem; color: #FFFFFF; }
+    .kpi-cell.highlight strong { color: var(--emerald); }
+    .chart-caption { display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; color: #CBD5E1; margin-bottom: 14px; }
+
+    /* Packages */
+    section.packages-section { padding: 96px 0; background: var(--paper); border-bottom: 1px solid var(--line); }
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .plan {
+      background: var(--stone); border: 1px solid var(--line); border-radius: 24px; padding: 34px;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .plan.featured { background: var(--obsidian); color: #F4F2EC; border-color: rgba(245,158,11,0.45); box-shadow: 0 28px 60px rgba(11,13,17,0.18); }
+    .plan-tag { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.08em; text-transform: uppercase; color: #D97706; margin-bottom: 10px; }
+    .plan.featured .plan-tag { color: #FBBF24; }
+    .plan h3 { font-family: var(--font-serif); font-size: 2rem; font-weight: 400; margin-bottom: 6px; }
+    .price { font-size: 2.35rem; font-weight: 800; letter-spacing: -0.03em; margin: 12px 0 6px; }
+    .price-note { font-size: 0.88rem; color: var(--muted); margin-bottom: 22px; }
+    .plan.featured .price-note { color: #94A3B8; }
+    .plan ul { list-style: none; margin-bottom: 28px; }
+    .plan li { padding: 10px 0; border-top: 1px solid var(--line); font-size: 0.91rem; display: flex; align-items: center; gap: 10px; }
+    .plan.featured li { border-top-color: var(--dark-line); color: #E2E8F0; }
+    .dot-ok { width: 6px; height: 6px; border-radius: 50%; background: var(--emerald); flex-shrink: 0; }
+
+    /* FAQ + Roof Audit */
+    section.faq-section { padding: 92px 0; }
+    .split { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 44px; align-items: start; }
+    details { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 20px 22px; margin-bottom: 12px; }
+    summary { font-weight: 600; font-size: 0.97rem; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    summary::after { content: "+"; font-family: var(--font-mono); color: #D97706; font-size: 1.25rem; }
+    details[open] summary::after { content: "−"; }
+    details p { margin-top: 12px; font-size: 0.92rem; color: var(--muted); }
+
+    .form-card { background: var(--paper); border: 1px solid var(--line); border-radius: 24px; padding: 36px; box-shadow: 0 20px 50px rgba(17,19,21,0.06); }
+    .form-card h3 { font-family: var(--font-serif); font-size: 2.1rem; font-weight: 400; margin-bottom: 8px; }
+    .form-card > p { font-size: 0.92rem; color: var(--muted); margin-bottom: 22px; }
+    .quote-form label { display: block; font-size: 0.84rem; font-weight: 600; margin-bottom: 6px; }
+    .quote-form input, .quote-form select {
+      width: 100%; padding: 13px 15px; border: 1px solid rgba(17,19,21,0.16); border-radius: 12px;
+      font-family: var(--font-sans); font-size: 0.94rem; margin-bottom: 16px; background: var(--stone); color: var(--ink);
+    }
+    .quote-form input:focus, .quote-form select:focus { outline: none; border-color: #D97706; background: #FFFFFF; }
+    .form-status { margin-top: 12px; font-size: 0.9rem; font-weight: 600; color: #059669; min-height: 22px; }
+
+    footer { background: var(--obsidian); color: #94A3B8; padding: 34px 0; font-size: 0.86rem; border-top: 1px solid var(--dark-line); }
+    .footer-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .footer-row a { color: #FFFFFF; text-decoration: none; font-weight: 600; }
+
+    @media (max-width: 960px) {
+      .hero-inner, .studio-grid, .pricing-grid, .split { grid-template-columns: 1fr; }
+      .span-7, .span-5 { grid-column: span 12; }
+      .nav-links { display: none; }
+      .nav-links.open {
+        display: flex; flex-direction: column; align-items: stretch;
+        position: absolute; top: 76px; left: 0; right: 0;
+        background: rgba(11,13,17,0.96); padding: 24px 32px; border-bottom: 1px solid var(--dark-line);
+      }
+      .menu-toggle { display: inline-block; }
+    }
+  </style>
+</head>
+<body>
+  <header id="siteHeader">
+    <div class="container nav">
+      <a class="brand" href="#">
+        <!-- Agency-Grade Interlocking Architectural Diamond Emblem (SOLARIS) -->
+        <svg width="28" height="28" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+          <g transform="rotate(45 50 50)">
+            <path d="M 18,18 L 31,18 L 31,69 L 63,69 L 63,82 L 18,82 Z" fill="#FFFFFF"/>
+            <path d="M 82,82 L 69,82 L 69,31 L 37,31 L 37,18 L 82,18 Z" fill="#FFFFFF"/>
+            <rect x="38" y="38" width="24" height="24" fill="#FBBF24"/>
+          </g>
+        </svg>
+        <span>SOLARIS</span>
+      </a>
+      <button class="menu-toggle" id="menuBtn" aria-expanded="false" aria-controls="navLinks">Menu</button>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <a href="#architecture">Architecture</a>
+        <a href="#calculator">Savings Model</a>
+        <a href="#packages">Packages</a>
+        <a href="#faq">Questions</a>
+        <a class="btn btn-white" href="#quote">Free Roof Audit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 100vh Full-Bleed Architectural Twilight Hero -->
+    <section class="hero">
+      <div class="hero-media" role="img" aria-label="Modern timber and steel luxury home at twilight"></div>
+      <div class="hero-scrim"></div>
+      <div class="container hero-inner">
+        <div>
+          <span class="hero-kicker"><i></i>European Architectural Energy · 1-Day Install</span>
+          <h1>Quiet power for <em>modern</em> architecture.</h1>
+          <p class="hero-sub">
+            All-black rooftop solar arrays and silent LFP home batteries designed to blend into contemporary homes, installed at a locked written price.
+          </p>
+          <div class="hero-ctas">
+            <a class="btn btn-white" href="#calculator">Model Your 10-Year Savings &darr;</a>
+            <a class="btn btn-glass" href="#quote">Request Free Roof Audit</a>
+          </div>
+        </div>
+
+        <aside class="hero-glass-panel" aria-label="Key architectural specifications">
+          <div class="glass-top"><span>PERFORMANCE SNAPSHOT</span><strong>-72% GRID SPEND</strong></div>
+          <div class="glass-metrics">
+            <div><strong>420+</strong><span>Roofs active</span></div>
+            <div><strong>1 Day</strong><span>Clean install</span></div>
+            <div><strong>25 Yrs</strong><span>Output warranty</span></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Full-Bleed Photographic Editorial Bento Gallery -->
+    <section class="gallery-section" id="architecture">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">01 · Architectural Craft</div>
+          <h2>Photography-grade hardware engineered to disappear into the roofline.</h2>
+          <p>Zero silver frames, zero exposed conduits, and whisper-quiet wall batteries calibrated for European seasons.</p>
+        </div>
+
+        <div class="bento">
+          <article class="photo-card span-7">
+            <img src="assets/solar_array.jpg" alt="High-efficiency photovoltaic solar array" />
+            <div class="photo-scrim"></div>
+            <div class="photo-content">
+              <span class="photo-tag">Tier-1 Monocrystalline</span>
+              <h3>22.8% high-yield photovoltaic glass</h3>
+              <p>Anti-reflective low-iron glass captures diffuse northern European winter light while keeping a unified matte roofline.</p>
+            </div>
+          </article>
+
+          <article class="photo-card span-5">
+            <img src="assets/interior_wood.jpg" alt="Minimalist warm timber home interior" />
+            <div class="photo-scrim"></div>
+            <div class="photo-content">
+              <span class="photo-tag">Silent LFP Storage</span>
+              <h3>20ms automatic outage failover</h3>
+              <p>Stores daytime surplus quietly inside a 14cm wall enclosure so evening cooking, Wi-Fi, and heat pumps run off your own power.</p>
+            </div>
+          </article>
+
+          <article class="editorial-card span-5">
+            <div>
+              <span class="sec-kicker" style="margin-bottom:0;">Verified Homeowner Outcome</span>
+              <p class="editorial-quote">"Our written quote was €9,800 and the final invoice was €9,800. Install finished in seven hours and our March bill dropped from €235 to €52."</p>
+            </div>
+            <div class="editorial-meta">Henrik S. · Hamburg, Germany · <strong>-78% monthly bill</strong></div>
+          </article>
+
+          <article class="photo-card span-7">
+            <img src="assets/villa_exterior.jpg" alt="Modern minimalist villa with clean roof architecture" />
+            <div class="photo-scrim"></div>
+            <div class="photo-content">
+              <span class="photo-tag">Turnkey in 3 Steps</span>
+              <h3>Permits filed before we ever arrive</h3>
+              <p>24-hour satellite shade audit, full municipal and grid-export filings handled by our engineers, and clean single-day commissioning.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dedicated Full-Width Interactive Savings & Break-Even Studio -->
+    <section class="studio-section" id="calculator">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">02 · Interactive Financial Model</div>
+          <h2>See the exact year your system pays for itself.</h2>
+          <p>Adjust your current monthly electricity bill and roof size to calculate realistic 10-year returns including 4% annual utility inflation.</p>
+        </div>
+
+        <div class="studio-grid">
+          <div class="studio-card">
+            <div>
+              <div class="slider-group">
+                <div class="slider-head">
+                  <label for="billRange">Current monthly electricity bill</label>
+                  <strong id="billValue">€220 / mo</strong>
+                </div>
+                <input id="billRange" type="range" min="80" max="500" step="10" value="220" />
+              </div>
+
+              <div class="slider-group">
+                <div class="slider-head">
+                  <label for="roofRange">Usable south/west roof area</label>
+                  <strong id="roofValue">45 m²</strong>
+                </div>
+                <input id="roofRange" type="range" min="20" max="90" step="5" value="45" />
+              </div>
+
+              <label class="battery-toggle" for="batteryCheck">
+                <span>Include 10 kWh LFP evening battery backup</span>
+                <input id="batteryCheck" type="checkbox" checked />
+              </label>
+
+              <div class="kpi-strip" aria-live="polite">
+                <div class="kpi-cell highlight"><small>Yearly Savings</small><strong id="yearlySavings">€1,620</strong></div>
+                <div class="kpi-cell"><small>10-Year Return</small><strong id="tenYearSavings">€19,450</strong></div>
+                <div class="kpi-cell"><small>Break-Even</small><strong id="paybackYears">5.6 yrs</strong></div>
+              </div>
+            </div>
+            <a class="btn btn-amber" style="width:100%;" href="#quote">Lock This Estimate With a Free Roof Audit</a>
+          </div>
+
+          <div class="studio-card">
+            <div class="chart-caption">
+              <span id="chartTitle">10-Year Cumulative Savings vs. System Cost</span>
+              <span id="chartEndLabel" style="color:#34d399; font-family:var(--font-mono); font-weight:600;">€19,450 total</span>
+            </div>
+            <svg id="savingsChart" viewBox="0 0 540 250" width="100%" height="250" role="img" aria-label="Interactive 10-year cumulative solar savings chart"></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fixed Packages -->
+    <section class="packages-section" id="packages">
+      <div class="container">
+        <div class="sec-head">
+          <div class="sec-kicker">03 · Fixed Written Pricing</div>
+          <h2>Three clear systems, zero hidden permit surcharges.</h2>
+          <p>Every package includes all-black Tier-1 panels, hybrid inverter, flashed mounting, grid permits, and 25-year performance guarantee.</p>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="plan">
+            <div>
+              <div class="plan-tag">Daytime Essentials</div>
+              <h3>6 kW Solar Only</h3>
+              <div class="price">€6,400</div>
+              <p class="price-note">Best for homes consuming most power between 09:00 and 18:00.</p>
+              <ul>
+                <li><span class="dot-ok"></span>14 all-black monocrystalline panels</li>
+                <li><span class="dot-ok"></span>Smart inverter + live mobile app</li>
+                <li><span class="dot-ok"></span>Full municipal &amp; grid permits included</li>
+                <li><span class="dot-ok"></span>1-day install · 25-year warranty</li>
+              </ul>
+            </div>
+            <a class="btn btn-outline" href="#quote">Select 6 kW</a>
+          </article>
+
+          <article class="plan featured">
+            <div>
+              <div class="plan-tag">Most Popular · Day + Night</div>
+              <h3>8 kW + 10 kWh Battery</h3>
+              <div class="price">€9,800</div>
+              <p class="price-note">Cuts up to 72% of annual electricity spend with automatic blackout backup.</p>
+              <ul>
+                <li><span class="dot-ok"></span>18 all-black panels + hybrid inverter</li>
+                <li><span class="dot-ok"></span>10 kWh silent LFP wall battery</li>
+                <li><span class="dot-ok"></span>Automatic 20ms grid-outage switchover</li>
+                <li><span class="dot-ok"></span>Priority 1-day install · 25-year warranty</li>
+              </ul>
+            </div>
+            <a class="btn btn-amber" href="#quote">Select 8 kW + Battery</a>
+          </article>
+
+          <article class="plan">
+            <div>
+              <div class="plan-tag">EV &amp; Heat Pump Ready</div>
+              <h3>12 kW Independence</h3>
+              <div class="price">€14,900</div>
+              <p class="price-note">Built for larger villas, electric vehicles, and winter heat pumps.</p>
+              <ul>
+                <li><span class="dot-ok"></span>26 all-black panels + 15 kWh battery</li>
+                <li><span class="dot-ok"></span>11 kW solar-surplus EV charger</li>
+                <li><span class="dot-ok"></span>Dynamic energy load controller</li>
+                <li><span class="dot-ok"></span>Full permits · 25-year warranty</li>
+              </ul>
+            </div>
+            <a class="btn btn-outline" href="#quote">Select 12 kW</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ + Roof Audit Form -->
+    <section class="faq-section" id="faq">
+      <div class="container split">
+        <div>
+          <div class="sec-head" style="margin-bottom:24px;">
+            <div class="sec-kicker">04 · Straight Answers</div>
+            <h2>Questions homeowners ask before signing.</h2>
+          </div>
+          <details open>
+            <summary>Will the final invoice ever exceed the written quote?</summary>
+            <p>No. Once our engineer verifies your satellite layout and panel count, the written quote is fixed. Permits and grid paperwork are already inside the price.</p>
+          </details>
+          <details>
+            <summary>What if winter trees shade part of my roof?</summary>
+            <p>We model seasonal sun angles during your free audit. If shade makes solar a poor return on your roof, we tell you directly upfront.</p>
+          </details>
+          <details>
+            <summary>How is roof waterproofing protected?</summary>
+            <p>All mounts use flashed, gasket-sealed brackets backed by a 10-year roof-integrity and workmanship guarantee.</p>
+          </details>
+        </div>
+
+        <div class="form-card" id="quote">
+          <h3>Request your free 24-hour roof audit.</h3>
+          <p>Zero sales pressure. We email your satellite shade map, 10-year return table, and locked fixed price.</p>
+          <form class="quote-form" id="auditForm" aria-label="Roof audit request form">
+            <label for="fullName">Your name</label>
+            <input id="fullName" type="text" required placeholder="Martin Weber" />
+            <label for="email">Email address</label>
+            <input id="email" type="email" required placeholder="martin@company.eu" />
+            <label for="packageChoice">Preferred package</label>
+            <select id="packageChoice">
+              <option value="8kw" selected>8 kW Solar + 10 kWh Battery (€9,800)</option>
+              <option value="6kw">6 kW Solar Only (€6,400)</option>
+              <option value="12kw">12 kW Full Independence (€14,900)</option>
+            </select>
+            <button class="btn btn-dark" style="width:100%;" type="submit">Send My Free Roof Audit</button>
+            <div class="form-status" id="formStatus" role="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <span>SOLARIS Architectural Energy — Full-Bleed Editorial Website Case Study by Vasil (VVV).</span>
+      <a href="../index.html">Back to Portfolio Hub &rarr;</a>
+    </div>
+  </footer>
+
+  <script>
+    // Glass header on scroll
+    const siteHeader = document.getElementById("siteHeader");
+    window.addEventListener("scroll", () => {
+      siteHeader.classList.toggle("scrolled", window.scrollY > 40);
+    }, { passive: true });
+
+    // Mobile menu
+    const menuBtn = document.getElementById("menuBtn");
+    const navLinks = document.getElementById("navLinks");
+    menuBtn.addEventListener("click", () => {
+      const open = navLinks.classList.toggle("open");
+      menuBtn.setAttribute("aria-expanded", String(open));
+    });
+
+    // Interactive 10-Year Break-Even Chart
+    const billRange = document.getElementById("billRange");
+    const roofRange = document.getElementById("roofRange");
+    const batteryCheck = document.getElementById("batteryCheck");
+    const billValue = document.getElementById("billValue");
+    const roofValue = document.getElementById("roofValue");
+    const yearlySavings = document.getElementById("yearlySavings");
+    const tenYearSavings = document.getElementById("tenYearSavings");
+    const paybackYears = document.getElementById("paybackYears");
+    const savingsChart = document.getElementById("savingsChart");
+    const chartTitle = document.getElementById("chartTitle");
+    const chartEndLabel = document.getElementById("chartEndLabel");
+
+    function updateModel() {
+      const monthly = Number(billRange.value);
+      const roof = Number(roofRange.value);
+      const battery = batteryCheck.checked;
+
+      billValue.textContent = `€${monthly} / mo`;
+      roofValue.textContent = `${roof} m²`;
+
+      const capture = Math.min(battery ? 0.74 : 0.48, 0.30 + roof * 0.007);
+      const yearly = Math.round(monthly * 12 * capture / 10) * 10;
+      const cost = battery ? 9800 : 6400;
+
+      const years = [];
+      let cum = 0;
+      for (let yr = 1; yr <= 10; yr++) {
+        cum += Math.round(yearly * Math.pow(1.04, yr - 1));
+        years.push({ yr, cum, net: cum - cost });
+      }
+      const tenYr = years[9].cum;
+      const paybackStr = Math.max(2.2, cost / Math.max(yearly * 1.08, 400)).toFixed(1);
+
+      yearlySavings.textContent = `€${yearly.toLocaleString("en-US")}`;
+      tenYearSavings.textContent = `€${tenYr.toLocaleString("en-US")}`;
+      paybackYears.textContent = `${paybackStr} yrs`;
+      chartTitle.textContent = "10-Year Cumulative Savings vs. System Cost";
+      chartEndLabel.textContent = `€${tenYr.toLocaleString("en-US")} total`;
+
+      const padL = 52, padR = 16, padT = 22, padB = 34;
+      const plotW = 540 - padL - padR;
+      const plotH = 250 - padT - padB;
+      const maxVal = Math.max(cost * 1.35, tenYr * 1.12);
+      const yOf = (v) => padT + plotH - (v / maxVal) * plotH;
+      const xOf = (i) => padL + (i + 0.5) * (plotW / 10);
+
+      const breakY = yOf(cost);
+      const midVal = Math.round(maxVal / 2000) * 1000;
+      const topVal = Math.round(maxVal / 1000) * 1000;
+
+      let svg = `
+        <defs>
+          <linearGradient id="barPre" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.85"/>
+            <stop offset="100%" stop-color="#B45309" stop-opacity="0.16"/>
+          </linearGradient>
+          <linearGradient id="barPost" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#34D399" stop-opacity="0.92"/>
+            <stop offset="100%" stop-color="#059669" stop-opacity="0.18"/>
+          </linearGradient>
+          <linearGradient id="splineGlow" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#FBBF24"/>
+            <stop offset="100%" stop-color="#34D399"/>
+          </linearGradient>
+        </defs>
+        <line x1="${padL}" y1="${yOf(0)}" x2="${540 - padR}" y2="${yOf(0)}" stroke="rgba(148,163,184,0.25)"/>
+        <line x1="${padL}" y1="${yOf(midVal)}" x2="${540 - padR}" y2="${yOf(midVal)}" stroke="rgba(148,163,184,0.1)" stroke-dasharray="4 4"/>
+        <line x1="${padL}" y1="${padT}" x2="${540 - padR}" y2="${padT}" stroke="rgba(148,163,184,0.08)" stroke-dasharray="4 4"/>
+        <text x="${padL - 8}" y="${yOf(0) + 4}" text-anchor="end" fill="#64748b" font-size="11" font-family="JetBrains Mono">€0</text>
+        <text x="${padL - 8}" y="${yOf(midVal) + 4}" text-anchor="end" fill="#64748b" font-size="11" font-family="JetBrains Mono">€${Math.round(midVal/1000)}k</text>
+        <text x="${padL - 8}" y="${padT + 4}" text-anchor="end" fill="#64748b" font-size="11" font-family="JetBrains Mono">€${Math.round(topVal/1000)}k</text>
+      `;
+
+      const pts = [];
+      const barW = 28;
+      years.forEach((d, i) => {
+        const cx = xOf(i);
+        const topY = yOf(d.cum);
+        const h = Math.max(3, yOf(0) - topY);
+        const isProfit = d.cum >= cost;
+        pts.push([cx, topY]);
+        svg += `
+          <rect class="yr-bar" data-idx="${i}" x="${(cx - barW / 2).toFixed(1)}" y="${topY.toFixed(1)}" width="${barW}" height="${h.toFixed(1)}" rx="5" fill="url(#${isProfit ? "barPost" : "barPre"})" style="cursor:pointer"/>
+          <text x="${cx.toFixed(1)}" y="${250 - 10}" text-anchor="middle" fill="${isProfit ? "#CBD5E1" : "#64748B"}" font-size="10.5" font-family="JetBrains Mono">Y${d.yr}</text>
+        `;
+      });
+
+      svg += `
+        <line x1="${padL}" y1="${breakY.toFixed(1)}" x2="${540 - padR}" y2="${breakY.toFixed(1)}" stroke="#f59e0b" stroke-width="1.5" stroke-dasharray="5 4" opacity="0.9"/>
+        <rect x="${padL + 6}" y="${(breakY - 22).toFixed(1)}" width="144" height="18" rx="5" fill="rgba(245,158,11,0.18)" stroke="rgba(245,158,11,0.5)" stroke-width="1"/>
+        <text x="${padL + 14}" y="${(breakY - 9).toFixed(1)}" fill="#fbbf24" font-size="10" font-weight="600" font-family="JetBrains Mono">BREAK-EVEN €${(cost/1000).toFixed(1)}k</text>
+      `;
+
+      const lineD = pts.map((p, i) => `${i === 0 ? "M" : "L"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ");
+      svg += `<path d="${lineD}" fill="none" stroke="url(#splineGlow)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>`;
+      pts.forEach((p, i) => {
+        const isProfit = years[i].cum >= cost;
+        svg += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${i === 9 ? 5 : 3}" fill="${isProfit ? "#34d399" : "#FBBF24"}" stroke="#0B0D11" stroke-width="1.5"/>`;
+      });
+
+      savingsChart.innerHTML = svg;
+
+      savingsChart.querySelectorAll(".yr-bar").forEach(bar => {
+        bar.addEventListener("mouseenter", () => {
+          const d = years[Number(bar.dataset.idx)];
+          const tag = d.net >= 0 ? `+€${d.net.toLocaleString("en-US")} net profit` : `€${Math.abs(d.net).toLocaleString("en-US")} left to break-even`;
+          chartTitle.textContent = `Year ${d.yr} Cumulative: €${d.cum.toLocaleString("en-US")}`;
+          chartEndLabel.textContent = tag;
+          chartEndLabel.style.color = d.net >= 0 ? "#34d399" : "#FBBF24";
+        });
+        bar.addEventListener("mouseleave", () => {
+          chartTitle.textContent = "10-Year Cumulative Savings vs. System Cost";
+          chartEndLabel.textContent = `€${tenYr.toLocaleString("en-US")} total`;
+          chartEndLabel.style.color = "#34d399";
+        });
+      });
+    }
+
+    billRange.addEventListener("input", updateModel);
+    roofRange.addEventListener("input", updateModel);
+    batteryCheck.addEventListener("change", updateModel);
+    updateModel();
+
+    document.getElementById("auditForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("fullName").value.trim();
+      document.getElementById("formStatus").textContent =
+        `Thank you, ${name}. Your free roof audit estimate is ready (interactive portfolio demo).`;
+      e.target.reset();
+    });
+  </script>
+</body>
+</html>

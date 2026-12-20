@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100" fill="none" role="img" aria-label="SOLARIS Geometric Emblem">
+  <g transform="rotate(45 50 50)">
+    <path d="M 18,18 L 31,18 L 31,69 L 63,69 L 63,82 L 18,82 Z" fill="#FFFFFF"/>
+    <path d="M 82,82 L 69,82 L 69,31 L 37,31 L 37,18 L 82,18 Z" fill="#FFFFFF"/>
+    <rect x="38" y="38" width="24" height="24" fill="#FBBF24"/>
+  </g>
+</svg>
