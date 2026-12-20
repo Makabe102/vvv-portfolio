@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      width: 1600px; height: 900px; overflow: hidden;
+      font-family: "Inter", -apple-system, sans-serif;
+      background: linear-gradient(145deg, #0D1322 0%, #161F33 55%, #0A0E18 100%);
+      display: flex; align-items: center; justify-content: center; padding: 38px;
+    }
+    .scene {
+      position: relative; width: 1520px; height: 820px;
+    }
+
+    /* Main Desktop Window: Real KPI Repair Studio BI App */
+    .bi-window {
+      width: 1320px; height: 730px; border-radius: 18px; overflow: hidden;
+      background: #090E1A; border: 1px solid rgba(148,163,184,0.22);
+      box-shadow: 0 38px 90px rgba(0,0,0,0.6);
+      display: flex; flex-direction: column;
+    }
+    .win-bar {
+      height: 38px; background: #0E1526; border-bottom: 1px solid rgba(148,163,184,0.14);
+      display: flex; align-items: center; padding: 0 16px; gap: 14px;
+    }
+    .dots { display: flex; gap: 7px; }
+    .dots span { width: 11px; height: 11px; border-radius: 50%; }
+    .win-title { margin: 0 auto; font-family: "JetBrains Mono", monospace; font-size: 11.5px; color: #94A3B8; }
+
+    .bi-body { display: grid; grid-template-columns: 220px 1fr; flex: 1; }
+    .sidebar { background: #070B14; border-right: 1px solid rgba(148,163,184,0.14); padding: 22px 16px; color: #F8FAFC; }
+    .s-brand { display: flex; align-items: center; gap: 10px; font-family: "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: 15px; margin-bottom: 26px; }
+    .s-icon { width: 26px; height: 26px; border-radius: 7px; background: linear-gradient(135deg,#10B981,#2563EB); display: grid; place-items: center; font-size: 11px; }
+    .s-item { padding: 9px 12px; border-radius: 8px; font-size: 13px; color: #94A3B8; margin-bottom: 4px; }
+    .s-item.active { background: rgba(59,130,246,0.16); color: #FFFFFF; font-weight: 600; border: 1px solid rgba(59,130,246,0.32); }
+
+    .main { padding: 26px 30px; color: #F8FAFC; }
+    .m-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    .m-head h1 { font-family: "Plus Jakarta Sans", sans-serif; font-size: 23px; font-weight: 800; }
+    .m-head p { font-size: 13px; color: #94A3B8; margin-top: 3px; }
+    .pill-ok { font-family: "JetBrains Mono", monospace; font-size: 11px; color: #34D399; background: rgba(16,185,129,0.15); border: 1px solid rgba(52,211,153,0.35); padding: 6px 12px; border-radius: 999px; }
+
+    .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 20px; }
+    .kpi { background: #0E1526; border: 1px solid rgba(148,163,184,0.16); border-radius: 13px; padding: 16px; }
+    .kpi-t { display: flex; justify-content: space-between; font-size: 11.5px; color: #94A3B8; margin-bottom: 8px; }
+    .kpi-t b { font-family: "JetBrains Mono", monospace; font-size: 10px; color: #34D399; background: rgba(16,185,129,0.14); padding: 2px 6px; border-radius: 99px; }
+    .kpi strong { font-family: "JetBrains Mono", monospace; font-size: 24px; display: block; color: #FFFFFF; }
+    .kpi small { font-size: 11px; color: #64748B; }
+
+    .mid-row { display: grid; grid-template-columns: 1.8fr 1fr; gap: 16px; align-items: start; }
+    .chart-panel { background: #0E1526; border: 1px solid rgba(148,163,184,0.16); border-radius: 14px; padding: 20px 22px; }
+    .chart-panel h2 { font-family: "Plus Jakarta Sans", sans-serif; font-size: 15px; margin-bottom: 14px; }
+    .audit-panel { background: #0E1526; border: 1px solid rgba(148,163,184,0.16); border-radius: 14px; padding: 18px 20px; }
+    .audit-panel h2 { font-family: "Plus Jakarta Sans", sans-serif; font-size: 14px; margin-bottom: 12px; color: #F8FAFC; }
+    .audit-item { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid rgba(148,163,184,0.1); font-size: 12px; color: #CBD5E1; }
+    .audit-item:last-child { border-bottom: none; }
+    .audit-item b { font-family: "JetBrains Mono", monospace; font-size: 11px; color: #34D399; }
+
+    /* Realistic Floating Native Excel Sheet Window Overlapping Bottom-Right */
+    .excel-win {
+      position: absolute; right: 0; bottom: 0; width: 790px;
+      background: #FFFFFF; color: #0F172A; border-radius: 14px; overflow: hidden;
+      border: 1px solid rgba(15,23,42,0.22);
+      box-shadow: 0 34px 80px rgba(0,0,0,0.65);
+    }
+    .xl-top {
+      background: #107C41; color: #FFFFFF; padding: 10px 16px;
+      display: flex; justify-content: space-between; align-items: center; font-size: 12.5px; font-weight: 600;
+    }
+    .xl-formula-bar {
+      background: #F8FAFC; border-bottom: 1px solid #CBD5E1; padding: 8px 14px;
+      display: flex; align-items: center; gap: 12px; font-family: "JetBrains Mono", monospace; font-size: 12px;
+    }
+    .xl-cell-ref { background: #FFFFFF; border: 1px solid #CBD5E1; padding: 3px 10px; border-radius: 4px; font-weight: 700; color: #0F172A; }
+    .xl-fx { color: #107C41; font-weight: 700; }
+    .xl-formula { color: #1E293B; }
+
+    table.xl { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    table.xl th { background: #F1F5F9; color: #475569; font-weight: 600; padding: 8px 12px; border: 1px solid #E2E8F0; text-align: left; }
+    table.xl td { padding: 8px 12px; border: 1px solid #E2E8F0; font-family: "JetBrains Mono", monospace; font-size: 11.8px; }
+    table.xl td.txt { font-family: "Inter", sans-serif; }
+    table.xl tr.hi td { background: #ECFDF5; font-weight: 700; color: #065F46; }
+    table.xl td.num { text-align: right; }
+    .xl-tabs {
+      background: #F1F5F9; padding: 6px 14px; display: flex; gap: 6px; font-size: 11.5px; border-top: 1px solid #CBD5E1;
+    }
+    .xl-tab { padding: 4px 12px; border-radius: 5px; color: #475569; }
+    .xl-tab.active { background: #FFFFFF; color: #107C41; font-weight: 700; border: 1px solid #CBD5E1; }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <div class="bi-window">
+      <div class="win-bar">
+        <div class="dots"><span style="background:#FF5F56"></span><span style="background:#FFBD2E"></span><span style="background:#27C93F"></span></div>
+        <div class="win-title">KPI Repair Studio — Executive_KPI_Dashboard_Fixed.xlsx</div>
+      </div>
+      <div class="bi-body">
+        <div class="sidebar">
+          <div class="s-brand"><span class="s-icon">XL</span>KPI Repair Studio</div>
+          <div class="s-item active">Executive Overview</div>
+          <div class="s-item">Clean Ledger &amp; Formulas</div>
+          <div class="s-item">Before vs. After Diff</div>
+          <div class="s-item">Google Apps Script</div>
+        </div>
+        <div class="main">
+          <div class="m-head">
+            <div><h1>Executive KPI Workbook &amp; Formula Repair</h1><p>Reconciled multi-channel export · 2 duplicates removed · 1 refund excluded from paid revenue</p></div>
+            <span class="pill-ok">0 FORMULA ERRORS</span>
+          </div>
+          <div class="kpis">
+            <div class="kpi"><div class="kpi-t"><span>Net Paid Revenue</span><b>=SUMIF</b></div><strong>$22,741.75</strong><small>8 verified paid orders</small></div>
+            <div class="kpi"><div class="kpi-t"><span>Direct Expenses</span><b>PARSED</b></div><strong>$7,880.75</strong><small>Currency text converted</small></div>
+            <div class="kpi"><div class="kpi-t"><span>Net Profit</span><b>=G-H</b></div><strong style="color:#34D399">$14,861.00</strong><small>Live recalculation</small></div>
+            <div class="kpi"><div class="kpi-t"><span>Gross Margin</span><b>=IFERROR</b></div><strong>65.3%</strong><small>Q1 2026 reconciled</small></div>
+          </div>
+          <div class="mid-row">
+            <div class="chart-panel">
+              <h2>Monthly Revenue vs. Net Profit (Q1 2026)</h2>
+              <svg viewBox="0 0 560 220" width="100%" height="220">
+                <line x1="30" y1="30" x2="540" y2="30" stroke="rgba(148,163,184,0.12)" stroke-dasharray="3 3"/>
+                <line x1="30" y1="95" x2="540" y2="95" stroke="rgba(148,163,184,0.12)" stroke-dasharray="3 3"/>
+                <line x1="30" y1="168" x2="540" y2="168" stroke="rgba(148,163,184,0.22)"/>
+                <rect x="78" y="94" width="46" height="74" rx="6" fill="#3B82F6"/>
+                <rect x="132" y="120" width="46" height="48" rx="6" fill="#10B981"/>
+                <text x="101" y="86" text-anchor="middle" fill="#CBD5E1" font-size="11.5" font-family="JetBrains Mono">$6.3k</text>
+                <text x="155" y="112" text-anchor="middle" fill="#34D399" font-size="11.5" font-family="JetBrains Mono">$4.0k</text>
+                <text x="128" y="192" text-anchor="middle" fill="#94A3B8" font-size="12">Jan 2026</text>
+
+                <rect x="242" y="99" width="46" height="69" rx="6" fill="#3B82F6"/>
+                <rect x="296" y="123" width="46" height="45" rx="6" fill="#10B981"/>
+                <text x="265" y="91" text-anchor="middle" fill="#CBD5E1" font-size="11.5" font-family="JetBrains Mono">$5.9k</text>
+                <text x="319" y="115" text-anchor="middle" fill="#34D399" font-size="11.5" font-family="JetBrains Mono">$3.8k</text>
+                <text x="292" y="192" text-anchor="middle" fill="#94A3B8" font-size="12">Feb 2026</text>
+
+                <rect x="406" y="42" width="46" height="126" rx="6" fill="#3B82F6"/>
+                <rect x="460" y="84" width="46" height="84" rx="6" fill="#10B981"/>
+                <text x="429" y="34" text-anchor="middle" fill="#CBD5E1" font-size="11.5" font-family="JetBrains Mono">$10.6k</text>
+                <text x="483" y="76" text-anchor="middle" fill="#34D399" font-size="11.5" font-family="JetBrains Mono">$7.1k</text>
+                <text x="456" y="192" text-anchor="middle" fill="#94A3B8" font-size="12">Mar 2026</text>
+              </svg>
+            </div>
+            <div class="audit-panel">
+              <h2>Automated QA Checks</h2>
+              <div class="audit-item"><span>Duplicate rows purged</span><b>2 FIXED</b></div>
+              <div class="audit-item"><span>Text currency parsed</span><b>11 CELLS</b></div>
+              <div class="audit-item"><span>Mixed dates normalized</span><b>ISO-8601</b></div>
+              <div class="audit-item"><span>Refund isolated</span><b>EXCLUDED</b></div>
+              <div class="audit-item"><span>Original backup tab</span><b>INTACT</b></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Real Native Microsoft Excel Window Preview -->
+    <div class="excel-win">
+      <div class="xl-top">
+        <span>Microsoft Excel — Executive_KPI_Dashboard_Fixed.xlsx</span>
+        <span style="font-family:monospace;font-size:11px;opacity:0.9;">AUTO-RECALCULATE: ON</span>
+      </div>
+      <div class="xl-formula-bar">
+        <span class="xl-cell-ref">B7</span>
+        <span class="xl-fx">fx</span>
+        <span class="xl-formula">=SUMIF(Clean_Transactions!C2:C10, A7, Clean_Transactions!G2:G10)</span>
+      </div>
+      <table class="xl">
+        <thead>
+          <tr><th>Month</th><th class="num">Paid Revenue</th><th class="num">Expenses</th><th class="num">Net Profit</th><th class="num">Margin %</th><th>Audit Status</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>2026-01</td><td class="num">$6,250.50</td><td class="num">$2,270.25</td><td class="num">$3,980.25</td><td class="num">63.7%</td><td class="txt">1 duplicate removed</td></tr>
+          <tr><td>2026-02</td><td class="num">$5,850.75</td><td class="num">$2,070.50</td><td class="num">$3,780.25</td><td class="num">64.6%</td><td class="txt">1 refund excluded</td></tr>
+          <tr><td>2026-03</td><td class="num">$10,640.50</td><td class="num">$3,540.00</td><td class="num">$7,100.50</td><td class="num">66.7%</td><td class="txt">1 duplicate removed</td></tr>
+          <tr class="hi"><td>Q1 TOTAL</td><td class="num">$22,741.75</td><td class="num">$7,880.75</td><td class="num">$14,861.00</td><td class="num">65.3%</td><td class="txt">Verified · 0 errors</td></tr>
+        </tbody>
+      </table>
+      <div class="xl-tabs">
+        <span class="xl-tab active">Executive_Dashboard</span>
+        <span class="xl-tab">Clean_Transactions</span>
+        <span class="xl-tab">Raw_Before_Cleanup</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
